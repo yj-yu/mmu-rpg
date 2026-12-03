@@ -136,6 +136,26 @@ window.SCHOOL = {
    "rx": "농업|농생명|수산|해양|산림|동물|수의",
    "goal": 3,
    "xp": 75
+  },
+  {
+   "id": "ships",
+   "t": [
+    "실습선 이름을 딴 세계로관, 새누리관 찾기",
+    "Find Segyero and Saenuri halls, named like the training ships"
+   ],
+   "rx": "세계로관|새누리관",
+   "goal": 2,
+   "xp": 60
+  },
+  {
+   "id": "yudal",
+   "t": [
+    "유달관과 새유달관 들르기",
+    "Visit Yudal Hall and New Yudal Hall"
+   ],
+   "rx": "유달관",
+   "goal": 2,
+   "xp": 50
   }
  ],
  "testBuilding": "대학본부"
