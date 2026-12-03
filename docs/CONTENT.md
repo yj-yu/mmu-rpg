@@ -9,3 +9,5 @@
 | 마스코트 돌고래 | 영어 위키백과 「Mokpo National Maritime University」 |
 | 건물, 길, 해안선, 캠퍼스 경계(relation 19118176) | © OpenStreetMap contributors (ODbL) |
 | 고도 | AWS Terrain Tiles (Terrarium) |
+| 개교 때 항해과 15명, 첫 실습선 해왕호 1958년 약 55톤, 교훈, 1999년 해군 학군단 지정, 2005년 마린시뮬레이션센터, 2011년 요트조종면허시험장, 2017년 요트 계류장, 2011년 해사대학과 해양공과대학 | https://ko.wikipedia.org/wiki/국립목포해양대학교 (2026-12-03 확인) |
+| 세계로호 9,196톤, 길이 133m, 정원 239명 | 학교 실습선 안내 https://www.mmu.ac.kr/eng/contents/divisCadtTrainShip (2026-12-03 확인) |
