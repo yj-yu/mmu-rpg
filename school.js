@@ -200,3 +200,5 @@ window.SCHOOL.shuttle = Object.assign({ name: ["교내 순환 셔틀", "Campus l
     ["dorm", "해양학사", "Haeyang Residence Hall", "해양학사", null, 3.5],
     ["mar", "해사과학관", "Maritime Science Hall", "해사과학관", null, 3.5]
   ] }, window.SCHOOL.shuttle || {});
+// 지역 메뉴(학식 버프 메뉴에 더해짐): [한국어, English, 아이콘, 속도 배수, 초]
+window.SCHOOL.menu = [["낙지볶음", "Spicy stir-fried octopus", "🐙", 1.17, 130], ["갈치조림", "Braised hairtail", "🐟", 1.13, 170]];
