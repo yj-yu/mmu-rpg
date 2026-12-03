@@ -18,3 +18,4 @@
 | --- | --- |
 | 세계로호가 세계 해양대학 실습선 중 최대, 서신동과 온금동을 거쳐 1976년 죽교동, 실습 항해 기항지 | 한국어 위키백과 「국립목포해양대학교」 https://ko.wikipedia.org/wiki/국립목포해양대학교 |
 | 승선생활관, 해사계열 학생의 생활관 생활 | 한국민족문화대백과사전 https://encykorea.aks.ac.kr/Article/E0018742 |
+| 2026년 해성대동제(11월 10~11일), 게임 속 이달의 행사 | https://www.dtoday.co.kr/news/articleView.html?idxno=801317 |
