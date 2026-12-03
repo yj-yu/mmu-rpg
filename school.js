@@ -116,6 +116,26 @@ window.SCHOOL = {
    "kind": "dorm",
    "goal": 4,
    "xp": 100
+  },
+  {
+   "id": "labs",
+   "t": [
+    "연구동 2곳 들여다보기",
+    "Peek into 2 research buildings"
+   ],
+   "kind": "lab",
+   "goal": 2,
+   "xp": 60
+  },
+  {
+   "id": "qagri",
+   "t": [
+    "농생명, 바다 계열 건물 3곳",
+    "3 agriculture and ocean science buildings"
+   ],
+   "rx": "농업|농생명|수산|해양|산림|동물|수의",
+   "goal": 3,
+   "xp": 75
   }
  ],
  "testBuilding": "대학본부"
