@@ -1,12 +1,8 @@
-/* mmu-gta.js: KAIST RPG에서 옮겨 온 차량, 주먹 다툼, 수배 모듈(vehicles, combat, wanted, fleet-*, shuttle-job)을 목포해양대 지도에서 돌리는 연결부.
-   시립대 판(uos-gta.js)을 바탕으로 바다를 더했다.
-   - K.walkHeightAt(x,z): 지형 높이
-   - K.roadAt(x,z): {type(highway), surfaceY, bridge, waterCrossing} 또는 null. 길 중심선에서 폭의 절반 안이면 그 길
+/* 목포해양대 바다
    - K.waterAt(x,z): 바다면 수면 높이, 아니면 null. 사람과 차는 바다로 못 들어간다(player.js openWater)
    - K.waterBodies: 미니맵에 칠할 바다(고도 격자에서 바다 칸을 줄 단위 네모로)
    - 바다 수면 1장, 실습선 두 척과 부두(메시 하나로 합침): 그리기 호출 2번
-   - K.createShuttleRoute: 캠퍼스 큰 고리를 도는 셔틀 노선과 정류장
-   이 파일은 world.js 다음, player.js 앞에 둔다(onBuilt 순서). */
+   school-routes.js 다음에 둔다(onBuilt 순서). */
 (function () {
   "use strict";
   const K = window.KRPG, L = (a, b) => window.I18N ? I18N.L(a, b) : a;
@@ -20,7 +16,7 @@
   ];
   K.ships = SHIPS;
 
-  K.onBuilt(function () {
+  K.onBuilt(function () { // 길 판정과 셔틀은 공용 school-routes.js
     const D = K.D, T = window.THREE;
     K.walkHeightAt = (x, z) => K.hAt(x, z);
     for (const B of K.buildings) { B.holes = B.holes || []; B.floors = B.floors || B.b.fl; }
@@ -49,30 +45,6 @@
       buildShips(T, seaY);
     }
 
-    // 길 선분 격자(20m 칸)
-    const CELL = 20, grid = new Map(), key = (i, j) => i * 100003 + j;
-    for (const r of D.r) {
-      const w = WIDTH[r.t]; if (!w || r.tu) continue;
-      const half = w / 2 + (DRIVE.has(r.t) ? .6 : .2), rank = DRIVE.has(r.t) ? 2 : r.t === "pedestrian" ? 1 : 0;
-      for (let i = 1; i < r.p.length; i++) {
-        const a = r.p[i - 1], b = r.p[i], seg = { a, b, half, type: r.t, rank };
-        const x0 = Math.floor((Math.min(a[0], b[0]) - half) / CELL), x1 = Math.floor((Math.max(a[0], b[0]) + half) / CELL);
-        const z0 = Math.floor((Math.min(a[1], b[1]) - half) / CELL), z1 = Math.floor((Math.max(a[1], b[1]) + half) / CELL);
-        for (let gx = x0; gx <= x1; gx++) for (let gz = z0; gz <= z1; gz++) { const k = key(gx, gz); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(seg); }
-      }
-    }
-    K.roadAt = (x, z) => {
-      const list = grid.get(key(Math.floor(x / CELL), Math.floor(z / CELL))); if (!list) return null;
-      let best = null, bestRank = -1, bestD = Infinity;
-      for (const s of list) {
-        const dx = s.b[0] - s.a[0], dz = s.b[1] - s.a[1], l2 = dx * dx + dz * dz || 1;
-        const t = Math.max(0, Math.min(1, ((x - s.a[0]) * dx + (z - s.a[1]) * dz) / l2));
-        const d = Math.hypot(s.a[0] + dx * t - x, s.a[1] + dz * t - z);
-        if (d > s.half) continue;
-        if (s.rank > bestRank || (s.rank === bestRank && d < bestD)) { best = s; bestRank = s.rank; bestD = d; }
-      }
-      return best ? { type: best.type, surfaceY: K.hAt(x, z), bridge: false, waterCrossing: false } : null;
-    };
   });
 
   /* 실습선: 선체(아래 붉은 칠, 위 남색), 갑판, 흰 선교, 굴뚝, 돛대, 구명정, 부두를 꼭짓점 색 메시 하나로 합친다 */
@@ -124,27 +96,5 @@
     // 배와 부두는 밟을 수 없는 곳이지만 가까이 가서 볼 수 있다. 부두 끝 갑판은 걸을 수 있게 땅 높이를 덮지 않는다(단순하게)
   }
 
-  /* 목포해양대 셔틀: 캠퍼스 큰 고리(mmu-traffic.js 의 east)를 돌고, 정류장은 건물 이름으로 찾는다 */
-  const STOPS = [
-    ["gate", "정문", "Main Gate", null, [298, 435], 3.5],
-    ["hq", "대학본부", "University Headquarters", "대학본부", null, 3.5],
-    ["lib", "중앙도서관", "Central Library", "중앙도서관", null, 3.5],
-    ["union", "학생회관", "Student Union", "학생회관", null, 3.5],
-    ["back", "후문", "Back Gate", null, [250, 85], 3.5],
-    ["dorm", "해양학사", "Haeyang Residence Hall", "해양학사", null, 3.5],
-    ["mar", "해사과학관", "Maritime Science Hall", "해사과학관", null, 3.5]
-  ];
-  K.createShuttleRoute = (roads, makeRoute) => {
-    const route = makeRoute("olev", roads, window.CampusTraffic.east);
-    const stops = STOPS.map(([id, name, en, b, c, setback]) => {
-      const B = b && K.buildings.find(B => B.b.n === b), [x, z] = B ? B.c : c;
-      const s = route.nearest(x, z), lane = route.at(s), before = route.at(s - 2), after = route.at(s + 2);
-      const dx = after.x - before.x, dz = after.z - before.z, length = Math.hypot(dx, dz) || 1;
-      return { id, name, en, s, x: lane.x - setback * dz / length, z: lane.z + setback * dx / length };
-    }).sort((a, b) => a.s - b.s);
-    // 가까이 붙은 정류장은 하나만(셔틀이 너무 자주 서지 않게). 고리가 정문 앞에서 시작하므로 첫 정류장이 정문이다
-    route.stops = stops.filter((st, i) => i === 0 || st.s - stops[i - 1].s > 60);
-    return route;
-  };
   void L;
 })();
