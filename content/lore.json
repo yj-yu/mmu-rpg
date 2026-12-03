@@ -1,0 +1,29 @@
+{
+ "note": "학교마다 다른 걷는 사람 대사. talk은 아무 데서나, near는 rx에 맞는 건물이 120m 안에 있을 때. 공개 자료 바탕, 실존 인물 이름 금지.",
+ "talk": [
+  {"t": "캠퍼스 앞 길 이름이 해양대학로예요. 길 이름부터 우리 학교 거예요.", "en": "The road outside is Haeyangdaehak-ro. Even the street is named after us."},
+  {"t": "마스코트가 돌고래래요. 수영 실력은 마스코트를 못 따라가요.", "en": "The mascot is a dolphin. My swimming doesn't live up to it."},
+  {"t": "실습선 세계로호가 세계 해양대 실습선 중에 제일 크대요. 가까이서 보면 압도돼요.", "en": "The training ship Segero is said to be the biggest of any maritime university. Up close it's overwhelming."},
+  {"t": "실습선 타고 싱가포르, 호주까지 다녀온 선배들 얘기 들으면 설레요.", "en": "Hearing older students talk about sailing to Singapore and Australia gets me excited."},
+  {"t": "유달산이 가까워요. 꼭대기에서 보면 다도해 섬들이 줄지어 있어요.", "en": "Yudalsan is close by. From the top you can see the islands lined up across the sea."},
+  {"t": "밤엔 목포대교 불빛이 예뻐요. 바닷바람 맞으면서 보면 과제 생각이 잠깐 사라져요.", "en": "Mokpo Bridge looks lovely lit up at night. With the sea breeze, I forget my assignments for a moment."},
+  {"t": "교훈에 해양개척이 들어 있어요. 저는 일단 아침 기상부터 개척 중이에요.", "en": "Ocean Pioneering is in the motto. I'm still pioneering waking up on time."},
+  {"t": "개교 때 학생이 항해과 15명뿐이었대요. 지금 캠퍼스 보면 신기해요.", "en": "When the school opened there were just 15 navigation students. Amazing, looking at campus now."},
+  {"t": "첫 실습선은 55톤짜리 작은 배였대요. 지금 배랑 비교하면 귀여운 크기예요.", "en": "The first training ship was a tiny 55-ton boat. Cute next to today's ships."},
+  {"t": "요트 계류장이 학교에 있어요. 바다 학교답죠.", "en": "There's a yacht marina on campus. Very much a sea school."},
+  {"t": "바람 센 날은 머리 손질을 포기해요. 바닷가 학교의 운명이에요.", "en": "On windy days I give up on my hair. That's life at a seaside school."},
+  {"t": "시뮬레이션센터에서 배 조종 연습한대요. 게임 같아 보여도 진지해요.", "en": "Students practice ship handling at the simulation center. Looks like a game, but it's serious."},
+  {"t": "시험 기간엔 갈매기 소리 들으면서 밤새요. 낭만 반, 피곤 반이에요.", "en": "During exams I stay up to the sound of gulls. Half romance, half exhaustion."},
+  {"t": "목포 시내 맛집 골목은 바다 음식이 진짜 많아요. 생선 이름 외우는 중이에요.", "en": "Downtown Mokpo is full of seafood spots. I'm still learning all the fish names."}
+ ],
+ "near": [
+  {"rx": "세계로관|새누리관", "t": "건물 이름이 실습선 이름에서 왔어요. 세계로, 새누리 다 우리 배예요.", "en": "These buildings are named after the training ships. Segero and Saenuri are both ours."},
+  {"rx": "해사과학관", "t": "해사과학관 쪽엔 항해 수업 듣는 사람들이 많아요. 다들 바다 얘기뿐이에요.", "en": "Lots of navigation students around the Maritime Science Building. All they talk about is the sea."},
+  {"rx": "유달관|새유달관", "t": "유달관은 유달산에서 따온 이름 같아요. 목포 하면 유달산이니까요.", "en": "Yudal Hall must be named after Yudalsan. Say Mokpo and you think of that mountain."},
+  {"rx": "중앙도서관", "t": "중앙도서관 창가 자리는 늘 먼저 차요. 다들 바다 쪽 하늘이 보고 싶은가 봐요.", "en": "Window seats at the Central Library always go first. Everyone wants a look at the sky over the sea."},
+  {"rx": "선박수리지원센터", "t": "선박수리지원센터예요. 배도 병원이 필요하대요.", "en": "That's the Ship Repair Supporting Center. Even ships need a hospital."},
+  {"rx": "실내체육관", "t": "실내체육관에서 체력 훈련하는 소리가 우렁차요.", "en": "You can hear fitness training booming out of the indoor gym."},
+  {"rx": "학생회관", "t": "학생회관 앞에 모이면 다음 실습 항해 얘기로 시끄러워요.", "en": "Gather in front of the Student Center and it's all chatter about the next training voyage."},
+  {"rx": "대학본부", "t": "대학본부예요. 승선 실습 서류도 여기서 챙겨요.", "en": "That's the University Headquarters. Shipboard training paperwork comes through here."}
+ ]
+}
