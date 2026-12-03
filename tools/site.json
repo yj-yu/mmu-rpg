@@ -1,0 +1,54 @@
+{
+ "school": "국립목포해양대학교",
+ "school_en": "Mokpo National Maritime University",
+ "name": "국립목포해양대학교 목포캠퍼스",
+ "name_en": "Mokpo National Maritime University, Mokpo campus",
+ "origin": [
+  126.3624,
+  34.7942
+ ],
+ "bbox": [
+  126.3515,
+  34.785,
+  126.3735,
+  34.8035
+ ],
+ "tiles": [
+  3,
+  3
+ ],
+ "campus_relation": 19118176,
+ "campus_way": null,
+ "kinds": [
+  [
+   "dorm",
+   "생활관|기숙사|학사|해양관|승선생활관|dormitory"
+  ],
+  [
+   "food",
+   "식당|카페|cafeteria|restaurant|cafe|복지관|학생회관"
+  ],
+  [
+   "library",
+   "도서관|library"
+  ],
+  [
+   "club",
+   "학생회관|체육관|강당|문화관|스포츠|해양스포츠|gym"
+  ],
+  [
+   "admin",
+   "본부|본관|행정|admin"
+  ],
+  [
+   "lab",
+   "연구|실험|센터|실습|시뮬레이터|institute|lab"
+  ]
+ ],
+ "overrides": {},
+ "sea": {
+  "level": 0.05,
+  "floor": -4,
+  "y": -0.6
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "note": "목포해양대 목포캠퍼스 명소와 역할. 명소 c 는 tools/site.json origin 기준 미터. 실습선 자리는 mmu-gta.js SHIPS 와 같다. 실존 인물 이름 금지.",
+ "spots": [
+  {
+   "id": "gate",
+   "n": "정문",
+   "r": 24,
+   "d": "고하대로 쪽 정문. 바닷바람이 제일 먼저 반겨 준다.",
+   "en": {
+    "n": "Main Gate",
+    "d": "The main gate on Gohadae-ro. The sea breeze greets you first."
+   },
+   "c": [
+    300,
+    436
+   ]
+  },
+  {
+   "id": "pier",
+   "n": "새누리호 부두",
+   "r": 30,
+   "d": "실습선이 묶여 있는 부두. 밧줄 매듭 하나에도 이름이 있다.",
+   "en": {
+    "n": "Saenuri Pier",
+    "d": "The pier where the training ship is moored. Even each rope knot has a name."
+   },
+   "c": [
+    -98,
+    255
+   ]
+  },
+  {
+   "id": "segero",
+   "n": "세계로호 부두",
+   "r": 30,
+   "d": "2018년에 들어온 실습선이 쉬는 자리. 다음 항해 날짜가 게시판에 붙어 있다.",
+   "en": {
+    "n": "Segero Pier",
+    "d": "Berth of the training ship delivered in 2018. The next voyage date is pinned on the board."
+   },
+   "c": [
+    -32,
+    428
+   ]
+  },
+  {
+   "id": "field",
+   "n": "대운동장",
+   "r": 40,
+   "d": "아침 점호와 체육대회가 열리는 운동장. 바다 쪽으로 탁 트였다.",
+   "en": {
+    "n": "Main Field",
+    "d": "Morning roll call and sports day happen here. It opens out toward the sea."
+   },
+   "c": [
+    208,
+    446
+   ],
+   "area": "대운동장"
+  },
+  {
+   "id": "hill",
+   "n": "캠퍼스 언덕",
+   "r": 30,
+   "d": "건물들이 둘러싼 가운데 언덕. 올라서면 목포 앞바다와 고하도가 보인다.",
+   "en": {
+    "n": "Campus Hill",
+    "d": "The hill in the middle of campus. From the top you can see Mokpo harbor and Gohado island."
+   },
+   "c": [
+    140,
+    180
+   ],
+   "peak": [
+    60,
+    100,
+    240,
+    300
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "id": "fresh",
+   "icon": "🎒",
+   "n": "새내기",
+   "d": "입학 첫 주. 바다 냄새 나는 캠퍼스를 익힌다.",
+   "color": "#1a5fb4",
+   "xp": 150,
+   "en": {
+    "n": "Freshman",
+    "d": "Your first week. Learn a campus that smells of the sea."
+   },
+   "steps": [
+    {
+     "t": "정문에서 출발하기",
+     "say": "입학 첫 주. 정문을 지나자 바다 냄새가 먼저 들어온다.",
+     "en": {
+      "t": "Start at the Main Gate",
+      "say": "First week. Past the gate, the smell of the sea arrives first."
+     },
+     "spot": "gate"
+    },
+    {
+     "t": "대학본부에서 학생증 받기(E)",
+     "say": "창구 앞 줄이 길다. 직원분이 사진을 하나하나 확인해 준다.",
+     "en": {
+      "t": "Pick up your student ID at University Headquarters (E)",
+      "say": "The line is long. The staff check each photo one by one."
+     },
+     "b": "대학본부"
+    },
+    {
+     "t": "캠퍼스 언덕에 올라 바다 보기",
+     "say": "언덕 위에서 보니 캠퍼스가 바다 쪽으로 열려 있다.",
+     "en": {
+      "t": "Climb the campus hill and look at the sea",
+      "say": "From the hill the whole campus opens toward the sea."
+     },
+     "spot": "hill"
+    },
+    {
+     "t": "부두에서 실습선 구경하기",
+     "say": "이 배를 타고 바다로 나갈 날이 온다. 생각보다 배가 크다.",
+     "en": {
+      "t": "See the training ship at the pier",
+      "say": "One day you will sail on this ship. It is bigger than you thought."
+     },
+     "spot": "pier"
+    }
+   ]
+  },
+  {
+   "id": "cadet",
+   "icon": "⚓",
+   "n": "승선 실습생",
+   "d": "실습 항해 출항 날. 짐을 꾸려 배에 오른다.",
+   "color": "#0b4f6c",
+   "xp": 180,
+   "en": {
+    "n": "Sea Cadet",
+    "d": "Departure day for the training voyage. Pack up and board."
+   },
+   "steps": [
+    {
+     "t": "생활관에서 짐 싸기(E)",
+     "say": "작업복, 안전화, 해도 연습장. 체크리스트를 두 번 본다.",
+     "en": {
+      "t": "Pack at the residence hall (E)",
+      "say": "Work clothes, safety boots, chart practice book. You check the list twice."
+     },
+     "b": "해양학사"
+    },
+    {
+     "t": "대운동장 점호",
+     "say": "줄을 맞춰 선다. 바람이 세서 구령이 반쯤 날아간다.",
+     "en": {
+      "t": "Roll call on the main field",
+      "say": "You line up. The wind is strong and half the commands blow away."
+     },
+     "spot": "field"
+    },
+    {
+     "t": "해사과학관에서 항해 계획 확인(E)",
+     "say": "항로, 날씨, 당직표. 첫 당직은 새벽 4시다.",
+     "en": {
+      "t": "Check the voyage plan at the Maritime Science Hall (E)",
+      "say": "Route, weather, watch schedule. Your first watch starts at 4 a.m."
+     },
+     "b": "해사과학관"
+    },
+    {
+     "t": "세계로호에 오르기",
+     "say": "현문을 건너며 배에 인사한다. 이제부터는 바다 시간이다.",
+     "en": {
+      "t": "Board the Segero",
+      "say": "You salute the ship as you cross the gangway. From now on it is sea time."
+     },
+     "spot": "segero"
+    }
+   ]
+  },
+  {
+   "id": "engineer",
+   "icon": "🔧",
+   "n": "기관 전공생",
+   "d": "엔진 실습 주간. 기름 냄새가 배어도 괜찮다.",
+   "color": "#7a4b12",
+   "xp": 160,
+   "en": {
+    "n": "Engineering Student",
+    "d": "Engine practice week. A little oil on your sleeves is fine."
+   },
+   "steps": [
+    {
+     "t": "기관공학관에서 도면 받기(E)",
+     "say": "디젤 엔진 단면도. 부품 이름이 한 장에 백 개다.",
+     "en": {
+      "t": "Pick up drawings at the Marine Engineering Hall (E)",
+      "say": "A cross section of a diesel engine. A hundred part names on one sheet."
+     },
+     "b": "기관공학관"
+    },
+    {
+     "t": "기관공장에서 분해 실습(E)",
+     "say": "볼트를 순서대로 늘어놓는다. 다시 조립할 때 이 줄이 생명이다.",
+     "en": {
+      "t": "Teardown practice at the engine workshop (E)",
+      "say": "You lay the bolts out in order. That row is everything when you reassemble."
+     },
+     "b": "기관공장"
+    },
+    {
+     "t": "공학실습관에서 용접 연습(E)",
+     "say": "보안면 너머로 불꽃이 튄다. 선배가 손 각도를 고쳐 준다.",
+     "en": {
+      "t": "Welding practice at the engineering practice hall (E)",
+      "say": "Sparks fly beyond the face shield. A senior student fixes the angle of your hand."
+     },
+     "b": "공학실습관"
+    },
+    {
+     "t": "부두에서 실습선 기관실 견학",
+     "say": "진짜 엔진은 건물만 하다. 소리가 가슴까지 울린다.",
+     "en": {
+      "t": "Tour the training ship engine room at the pier",
+      "say": "The real engine is the size of a building. You feel the sound in your chest."
+     },
+     "spot": "pier"
+    }
+   ]
+  },
+  {
+   "id": "staff",
+   "icon": "🗂️",
+   "n": "교직원",
+   "d": "실습선 출항 준비 날. 보이지 않는 곳에서 학교가 굴러가게 만든다.",
+   "color": "#2f6f4f",
+   "xp": 150,
+   "en": {
+    "n": "University Staff",
+    "d": "Ship departure prep day. You keep the school running from behind the scenes."
+   },
+   "steps": [
+    {
+     "t": "대학본부에서 출항 준비 회의(E)",
+     "say": "승선 명단, 식자재, 비상 연락망. 회의록이 세 장째다.",
+     "en": {
+      "t": "Departure prep meeting at University Headquarters (E)",
+      "say": "Crew list, provisions, emergency contacts. The minutes are on page three."
+     },
+     "b": "대학본부"
+    },
+    {
+     "t": "정문에서 가족 손님 맞기",
+     "say": "배웅 온 가족들이 많다. 부두 가는 길을 몇 번이고 안내한다.",
+     "en": {
+      "t": "Welcome families at the Main Gate",
+      "say": "Many families came to see the cadets off. You point the way to the pier again and again."
+     },
+     "spot": "gate"
+    },
+    {
+     "t": "부두에서 출항 배웅",
+     "say": "뱃고동이 울린다. 오늘 일은 여기서 끝, 배는 이제 시작이다.",
+     "en": {
+      "t": "See the ship off at the pier",
+      "say": "The horn sounds. Your work ends here; the ship's is just beginning."
+     },
+     "spot": "pier"
+    }
+   ]
+  },
+  {
+   "id": "walker",
+   "icon": "🌅",
+   "n": "저녁 산책객",
+   "d": "해 질 녘 바닷가 캠퍼스를 걷는 동네 이웃.",
+   "color": "#b4531a",
+   "xp": 120,
+   "en": {
+    "n": "Evening Walker",
+    "d": "A neighbor walking the seaside campus at sunset."
+   },
+   "steps": [
+    {
+     "t": "정문으로 들어서기",
+     "say": "퇴근길에 한 바퀴. 학생들이 운동장으로 뛰어간다.",
+     "en": {
+      "t": "Walk in through the Main Gate",
+      "say": "One loop on the way home. Students jog toward the field."
+     },
+     "spot": "gate"
+    },
+    {
+     "t": "대운동장 한 바퀴",
+     "say": "트랙을 돌다 보면 바다 위로 해가 내려온다.",
+     "en": {
+      "t": "A lap around the main field",
+      "say": "Halfway round the track the sun drops toward the sea."
+     },
+     "spot": "field"
+    },
+    {
+     "t": "언덕에서 노을 보기",
+     "say": "고하도 너머로 하늘이 붉다. 사진 한 장 남긴다.",
+     "en": {
+      "t": "Watch the sunset from the hill",
+      "say": "The sky turns red beyond Gohado. You take one photo."
+     },
+     "spot": "hill"
+    }
+   ]
+  }
+ ]
+}
