@@ -9,37 +9,71 @@
    "xp": 80,
    "steps": [
     {
-     "at": {"near": "^새누리관$"},
+     "at": {
+      "near": "^새누리관$"
+     },
      "n": "새누리관",
      "t": "실습선 새누리호에서 이름을 따온 건물. 새누리호는 2003년 4월 첫 항해를 떠났다. 건물은 땅에 있어도 이름은 늘 바다를 향한다.",
-     "en": {"n": "Saenuri Hall", "t": "Named after the training ship Saenuri, which set out on its first voyage in April 2003. The building stays on land, but its name always faces the sea."}
+     "en": {
+      "n": "Saenuri Hall",
+      "t": "Named after the training ship Saenuri, which set out on its first voyage in April 2003. The building stays on land, but its name always faces the sea."
+     }
     },
     {
-     "at": {"spot": "pier"},
+     "at": {
+      "spot": "pier"
+     },
      "n": "새누리호 부두",
      "t": "1958년 학교의 첫 실습선 해왕호는 55톤짜리 작은 배였다. 4,701톤 새누리호는 그 여든다섯 배쯤 된다. 밧줄 매듭 하나에도 이름이 있다는 걸 여기서 배운다.",
-     "en": {"n": "Saenuri Pier", "t": "The school's first training ship, Haewang, bought in 1958, was a little 55-ton boat. The 4,701-ton Saenuri is about 85 times that. Here you learn that even each rope knot has a name."}
+     "en": {
+      "n": "Saenuri Pier",
+      "t": "The school's first training ship, Haewang, bought in 1958, was a little 55-ton boat. The 4,701-ton Saenuri is about 85 times that. Here you learn that even each rope knot has a name."
+     }
     },
     {
-     "at": {"near": "^세계로관$"},
+     "at": {
+      "near": "^세계로관$"
+     },
      "n": "세계로관",
      "t": "세계로호의 이름을 단 건물. 2018년 12월 학교에 들어온 그 배를 따라, 여기서 공부한 학생들이 이름 그대로 세계로 나간다.",
-     "en": {"n": "Segero Hall", "t": "A building named for Segero, the ship delivered in December 2018. Students who study here head out to the world, just as the name says."}
+     "en": {
+      "n": "Segero Hall",
+      "t": "A building named for Segero, the ship delivered in December 2018. Students who study here head out to the world, just as the name says."
+     }
     },
     {
-     "at": {"spot": "segero"},
+     "at": {
+      "spot": "segero"
+     },
      "n": "세계로호 부두",
      "t": "9,196톤, 길이 133m, 학생과 선원 239명이 탄다. 세계 해양대학 실습선 가운데 가장 큰 배로 소개된다. 미국, 싱가포르, 인도, 호주 항구에도 다녀왔다.",
-     "en": {"n": "Segero Pier", "t": "9,196 tons, 133 m long, with room for 239 trainees and crew. It's described as the largest training ship of any maritime university in the world, and has called at ports in the US, Singapore, India and Australia."}
+     "en": {
+      "n": "Segero Pier",
+      "t": "9,196 tons, 133 m long, with room for 239 trainees and crew. It's described as the largest training ship of any maritime university in the world, and has called at ports in the US, Singapore, India and Australia."
+     }
     }
    ],
    "quiz": {
     "q": "1958년에 사들인 학교 첫 실습선 해왕호는 몇 톤쯤이었을까요?",
-    "o": ["55톤", "4,701톤", "9,196톤"],
+    "o": [
+     "55톤",
+     "4,701톤",
+     "9,196톤"
+    ],
     "a": 0,
-    "en": {"q": "About how heavy was Haewang, the school's first training ship bought in 1958?", "o": ["55 tons", "4,701 tons", "9,196 tons"]}
+    "en": {
+     "q": "About how heavy was Haewang, the school's first training ship bought in 1958?",
+     "o": [
+      "55 tons",
+      "4,701 tons",
+      "9,196 tons"
+     ]
+    }
    },
-   "en": {"n": "Following the Ship Names", "intro": "Some buildings here are named after ships: Saenuri Hall beside the Saenuri, Segero Hall across from the Segero. Walk from the halls to the piers to meet the namesakes."}
+   "en": {
+    "n": "Following the Ship Names",
+    "intro": "Some buildings here are named after ships: Saenuri Hall beside the Saenuri, Segero Hall across from the Segero. Walk from the halls to the piers to meet the namesakes."
+   }
   },
   {
    "id": "fifteen",
@@ -49,43 +83,82 @@
    "xp": 80,
    "steps": [
     {
-     "at": {"spot": "gate"},
+     "at": {
+      "spot": "gate"
+     },
      "n": "정문",
      "t": "주소는 해양대학로 91. 학교 앞 길이 학교 이름을 가져갔다. 개교 첫해 열다섯 명이 오늘 이 길을 보면 꽤 놀랄 것이다.",
-     "en": {"n": "Main Gate", "t": "The address is 91 Haeyangdaehak-ro, a road named after the school itself. The fifteen first-year students of 1950 would be amazed to see it."}
+     "en": {
+      "n": "Main Gate",
+      "t": "The address is 91 Haeyangdaehak-ro, a road named after the school itself. The fifteen first-year students of 1950 would be amazed to see it."
+     }
     },
     {
-     "at": {"near": "^대학본부$"},
+     "at": {
+      "near": "^대학본부$"
+     },
      "n": "대학본부",
      "t": "서신동과 온금동을 거쳐 1976년 이 죽교동에 닻을 내렸다. 1979년 전문대학, 1993년 대학교가 됐고, 2023년 11월 이름 앞에 '국립'이 붙었다.",
-     "en": {"n": "University Headquarters", "t": "After Seosin-dong and Ongeum-dong, the school dropped anchor in Jukgyo-dong in 1976. It became a college in 1979, a university in 1993, and added National to its name in November 2023."}
+     "en": {
+      "n": "University Headquarters",
+      "t": "After Seosin-dong and Ongeum-dong, the school dropped anchor in Jukgyo-dong in 1976. It became a college in 1979, a university in 1993, and added National to its name in November 2023."
+     }
     },
     {
-     "at": {"near": "^학생군사교육단$"},
+     "at": {
+      "near": "^학생군사교육단$"
+     },
      "n": "학생군사교육단",
      "t": "1999년 해군 학군단을 맡는 학교로 정해졌고, 2016년엔 해군사관학부가 생겼다. 제복 입은 학생들이 보이면 바다를 지키는 공부를 하는 사람들이다.",
-     "en": {"n": "ROTC Building", "t": "In 1999 the school was chosen to run a Navy ROTC unit, and in 2016 a Division of Naval Officer Science was added. Students in uniform here are studying to guard the sea."}
+     "en": {
+      "n": "ROTC Building",
+      "t": "In 1999 the school was chosen to run a Navy ROTC unit, and in 2016 a Division of Naval Officer Science was added. Students in uniform here are studying to guard the sea."
+     }
     },
     {
-     "at": {"near": "^해사과학관$"},
+     "at": {
+      "near": "^해사과학관$"
+     },
      "n": "해사과학관",
      "t": "2011년부터 학교는 해사대학과 해양공과대학 두 날개로 난다. 항해 수업을 듣는 사람들은 쉬는 시간에도 날씨와 물때 이야기를 한다.",
-     "en": {"n": "Maritime Science Building", "t": "Since 2011 the school has flown on two wings, maritime sciences and ocean engineering. Navigation students talk about weather and tides even on their breaks."}
+     "en": {
+      "n": "Maritime Science Building",
+      "t": "Since 2011 the school has flown on two wings, maritime sciences and ocean engineering. Navigation students talk about weather and tides even on their breaks."
+     }
     },
     {
-     "at": {"near": "^선박수리지원센터$"},
+     "at": {
+      "near": "^선박수리지원센터$"
+     },
      "n": "선박수리지원센터",
      "t": "2020년 2월 문을 연 센터. 사람에게 병원이 있듯 배에게도 고쳐 주는 곳이 필요하다.",
-     "en": {"n": "Ship Repair Supporting Center", "t": "Opened in February 2020. Just as people need hospitals, ships need somewhere to get fixed too."}
+     "en": {
+      "n": "Ship Repair Supporting Center",
+      "t": "Opened in February 2020. Just as people need hospitals, ships need somewhere to get fixed too."
+     }
     }
    ],
    "quiz": {
     "q": "학교가 1976년 옮겨 와 지금까지 자리한 동네는 어디일까요?",
-    "o": ["죽교동", "온금동", "서신동"],
+    "o": [
+     "죽교동",
+     "온금동",
+     "서신동"
+    ],
     "a": 0,
-    "en": {"q": "Which neighborhood did the school move to in 1976, where it still stands?", "o": ["Jukgyo-dong", "Ongeum-dong", "Seosin-dong"]}
+    "en": {
+     "q": "Which neighborhood did the school move to in 1976, where it still stands?",
+     "o": [
+      "Jukgyo-dong",
+      "Ongeum-dong",
+      "Seosin-dong"
+     ]
+    }
    },
-   "en": {"n": "From Fifteen Navigation Students", "intro": "When Mokpo Fisheries and Marine High School opened in April 1950, it had just fifteen navigation students. Open the logbook of a school that moved twice and changed names many times."}
+   "en": {
+    "n": "From Fifteen Navigation Students",
+    "intro": "When Mokpo Fisheries and Marine High School opened in April 1950, it had just fifteen navigation students. Open the logbook of a school that moved twice and changed names many times."
+   }
   },
   {
    "id": "yudalwind",
@@ -95,45 +168,312 @@
    "xp": 60,
    "steps": [
     {
-     "at": {"spot": "hill"},
+     "at": {
+      "spot": "hill"
+     },
      "n": "캠퍼스 언덕",
      "t": "언덕에 서면 목포 앞바다 건너 고하도가 보인다. 2019년부터 북항에서 유달산을 넘어 고하도까지 3.23km 케이블카가 다니는데, 북항 승강장 주소도 해양대학로다.",
-     "en": {"n": "Campus Hill", "t": "From the top you can see Gohado island across Mokpo harbor. Since 2019 a 3.23 km cable car has run from Bukhang over Yudalsan to Gohado, and its Bukhang station sits on Haeyangdaehak-ro too."}
+     "en": {
+      "n": "Campus Hill",
+      "t": "From the top you can see Gohado island across Mokpo harbor. Since 2019 a 3.23 km cable car has run from Bukhang over Yudalsan to Gohado, and its Bukhang station sits on Haeyangdaehak-ro too."
+     }
     },
     {
-     "at": {"near": "^유달관$|^새유달관$"},
+     "at": {
+      "near": "^유달관$|^새유달관$"
+     },
      "n": "유달관",
      "t": "목포 하면 떠오르는 유달산과 같은 이름을 단 건물. 바람 센 날엔 머리 손질을 포기하고 들어가는 사람이 많다.",
-     "en": {"n": "Yudal Hall", "t": "A building sharing its name with Yudalsan, the mountain everyone links to Mokpo. On windy days, lots of people walk in having given up on their hair."}
+     "en": {
+      "n": "Yudal Hall",
+      "t": "A building sharing its name with Yudalsan, the mountain everyone links to Mokpo. On windy days, lots of people walk in having given up on their hair."
+     }
     },
     {
-     "at": {"near": "^중앙도서관$"},
+     "at": {
+      "near": "^중앙도서관$"
+     },
      "n": "중앙도서관",
      "t": "창가 자리는 바다 쪽부터 찬다. 시험 기간 밤엔 갈매기 소리가 자장가인지 알람인지 헷갈린다.",
-     "en": {"n": "Central Library", "t": "Window seats facing the sea fill up first. On exam nights, you can't tell if the gulls are a lullaby or an alarm."}
+     "en": {
+      "n": "Central Library",
+      "t": "Window seats facing the sea fill up first. On exam nights, you can't tell if the gulls are a lullaby or an alarm."
+     }
     },
     {
-     "at": {"area": "^대운동장$", "spot": "field"},
+     "at": {
+      "area": "^대운동장$",
+      "spot": "field"
+     },
      "n": "대운동장",
      "t": "바다 쪽으로 탁 트인 운동장. 가을이 거의 끝나는 11월에 해성대동제가 열린다. 바닷바람 맞으며 듣는 공연은 다른 데서 흉내 내기 어렵다.",
-     "en": {"n": "Main Field", "t": "A field wide open to the sea. The Haeseong Daedongje comes in November, at the tail end of autumn. A show heard in the sea breeze is hard to copy anywhere else."}
+     "en": {
+      "n": "Main Field",
+      "t": "A field wide open to the sea. The Haeseong Daedongje comes in November, at the tail end of autumn. A show heard in the sea breeze is hard to copy anywhere else."
+     }
     }
    ],
-   "en": {"n": "In the Yudalsan Wind", "intro": "A campus sitting between sea and mountain. Climb the hill to see the islands, look at the sea sky from a window seat, and follow the wind to the late autumn festival."}
+   "en": {
+    "n": "In the Yudalsan Wind",
+    "intro": "A campus sitting between sea and mountain. Climb the hill to see the islands, look at the sea sky from a window seat, and follow the wind to the late autumn festival."
+   }
+  },
+  {
+   "id": "quietship",
+   "icon": "🚢",
+   "n": "소리 없는 배의 설계도",
+   "intro": "창작 이야기: 미래 해양모빌리티 전시를 준비하는 팀의 모형 배가 말썽이다. 캠퍼스를 돌며 관찰 기록 세 장을 모으고, 근거 있는 전시 설명을 완성하자. 실제 선박이나 설비는 조작하지 않는다.",
+   "xp": 90,
+   "steps": [
+    {
+     "at": {
+      "near": "^해양공학관$"
+     },
+     "n": "해양공학관",
+     "t": "첫 번째 카드: 전기 추진 모형 A는 짧은 시험에서 조용했지만 긴 항해 자료는 없다. 첨단해양모빌리티학과는 친환경 선박과 스마트 조선 기술을 교육한다. 가상 전시에서는 관찰과 추측을 구분하자.",
+     "en": {
+      "n": "Ocean Engineering Hall",
+      "t": "Card one: electric model A was quiet in a short trial, but there are no long-voyage results. The university's Ocean Mobility & Smart Engineering department teaches greener ships and smart shipbuilding. Keep observation and inference separate in this fictional exhibition."
+     }
+    },
+    {
+     "at": {
+      "near": "^기관공학관$"
+     },
+     "n": "기관공학관",
+     "t": "두 번째 카드: 모형 B의 화면에는 에너지 사용량이 비어 있다. 숫자 0과 측정하지 않음은 같은 뜻이 아니다. 빈칸은 미측정으로 표시하자.",
+     "en": {
+      "n": "Marine Engineering Hall",
+      "t": "Card two: model B's display has a blank energy-use field. Zero and not measured are different things. Label the blank as unmeasured."
+     }
+    },
+    {
+     "at": {
+      "near": "^해사과학관$"
+     },
+     "n": "해사과학관",
+     "t": "세 번째 카드: 모형 C의 가상 센서 두 개가 서로 다른 값을 보인다. 팀은 결론을 미루고 다시 확인하기로 한다. 스마트하다는 이름만으로 데이터가 정확해지는 것은 아니다.",
+     "en": {
+      "n": "Maritime Science Hall",
+      "t": "Card three: two simulated sensors on model C disagree. The team decides to check again before drawing a conclusion. Calling a system smart does not make its data accurate."
+     }
+    },
+    {
+     "at": {
+      "near": "^중앙도서관$"
+     },
+     "n": "중앙도서관",
+     "t": "전시 제목을 완성했다! 조용한 배가 곧 가장 친환경적인 배라는 뜻은 아니다. 관찰한 내용, 아직 모르는 내용, 추가로 확인할 내용을 나란히 적어 누구나 이해할 수 있는 전시를 만들자.",
+     "en": {
+      "n": "Central Library",
+      "t": "The exhibition title is ready! A quieter ship is not necessarily the greenest one. Put observations, unknowns and follow-up questions side by side so every visitor can understand."
+     }
+    }
+   ],
+   "quiz": {
+    "q": "가상 모형 B의 에너지 사용량 기록이 비어 있을 때 올바른 전시 설명은?",
+    "o": [
+     "에너지 사용량은 0이다",
+     "아직 측정하지 않았다",
+     "모형 A보다 효율이 높다"
+    ],
+    "a": 1,
+    "en": {
+     "q": "What should the exhibition say when model B has no recorded energy-use value?",
+     "o": [
+      "It uses zero energy",
+      "It has not been measured yet",
+      "It is more efficient than model A"
+     ]
+    }
+   },
+   "en": {
+    "n": "Blueprint for a Quiet Ship",
+    "intro": "A fictional future ocean mobility exhibition has a troublesome model ship. Walk around campus, gather three observation cards and write an evidence-based display. No real vessels or equipment are operated."
+   }
   }
  ],
  "finds": [
-  {"id": "dolphin", "icon": "🐬", "n": "돌고래 배지", "d": "학교 마스코트 돌고래 배지. 수영 실력은 배지가 대신 해 준다.", "h": "동아리방이 모인 학생 건물", "at": {"near": "^학생회관$"}, "en": {"n": "Dolphin badge", "d": "A badge of the dolphin mascot. It does the swimming for you.", "h": "The student building full of club rooms"}},
-  {"id": "haewang", "icon": "⛵", "n": "해왕호 미니어처", "d": "1958년 학교 첫 실습선, 55톤 해왕호를 손바닥만 하게 줄인 모형.", "h": "학교 살림을 맡아 보는 본부", "at": {"near": "^대학본부$"}, "en": {"n": "Haewang model", "d": "A palm-sized model of Haewang, the 55-ton first training ship from 1958.", "h": "The headquarters that runs the school"}},
-  {"id": "knot", "icon": "🪢", "n": "이름 있는 매듭", "d": "부두에서 주운 밧줄 매듭. 이름을 외우면 실습 점수가 오른다는 말이 있다.", "h": "배가 밧줄에 묶여 쉬는 물가", "at": {"spot": "pier"}, "en": {"n": "Named knot", "d": "A rope knot from the pier. They say learning its name boosts your training grade.", "h": "Where ships rest tied to their moorings"}},
-  {"id": "voyage", "icon": "🗓️", "n": "다음 항해 일정표", "d": "세계로호 부두 게시판에서 떨어진 일정표. 기항지에 동그라미가 쳐져 있다.", "h": "가장 큰 실습선이 대는 자리", "at": {"spot": "segero"}, "en": {"n": "Next voyage schedule", "d": "A schedule fallen from the Segero pier board, ports of call circled.", "h": "Where the biggest training ship docks"}},
-  {"id": "stamps", "icon": "🛂", "n": "기항지 스탬프 수첩", "d": "싱가포르, 호주, 인도 항구 도장이 찍힌 실습 수첩.", "h": "4,701톤 배 이름을 단 건물", "at": {"near": "^새누리관$"}, "en": {"n": "Port stamp notebook", "d": "A training notebook stamped at ports in Singapore, Australia and India.", "h": "The building named for a 4,701-ton ship"}},
-  {"id": "compass", "icon": "🧭", "n": "항해 나침반", "d": "해사과학관 책상 서랍에서 나온 나침반. 바늘은 늘 다음 수업 쪽을 가리킨다.", "h": "항해 수업이 열리는 건물", "at": {"near": "^해사과학관$"}, "en": {"n": "Navigation compass", "d": "A compass from a desk drawer in the Maritime Science Building. The needle always points to your next class.", "h": "The building where navigation is taught"}},
-  {"id": "wrench", "icon": "🔧", "n": "배 병원 렌치", "d": "선박수리지원센터에서 쓰는 커다란 렌치. 배도 아프면 고쳐야 한다.", "h": "아픈 배도 진료를 받으러 오는 곳", "at": {"near": "^선박수리지원센터$"}, "en": {"n": "Ship hospital wrench", "d": "A big wrench from the Ship Repair Center. Ships need fixing when they're sick too.", "h": "Where even ships go to see a doctor"}},
-  {"id": "cap", "icon": "🧢", "n": "해군 학군단 모자", "d": "1999년부터 이어 온 해군 학군단의 흰 모자.", "h": "흰 모자 후보생들이 모이는 건물", "at": {"near": "^학생군사교육단$"}, "en": {"n": "Navy ROTC cap", "d": "A white cap from the Navy ROTC unit, running here since 1999.", "h": "Where the white-capped cadets gather"}},
-  {"id": "feather", "icon": "🪶", "n": "갈매기 깃털", "d": "고하도가 보이는 언덕에서 주운 깃털. 시험 기간 밤의 알람 주인 것이다.", "h": "섬이 내려다보이는 언덕 위", "at": {"spot": "hill"}, "en": {"n": "Gull feather", "d": "A feather from the hill facing Gohado, dropped by one of your exam-night alarms.", "h": "Up on the hill overlooking an island"}},
-  {"id": "cablecar", "icon": "🚡", "n": "케이블카 엽서", "d": "북항에서 유달산 넘어 고하도까지, 3.23km 하늘길을 그린 엽서.", "h": "학교로 들어서는 첫 문 근처", "at": {"spot": "gate"}, "en": {"n": "Cable car postcard", "d": "A postcard of the 3.23 km sky route from Bukhang over Yudalsan to Gohado.", "h": "Near the first gate into campus"}},
-  {"id": "band", "icon": "🎟️", "n": "해성대동제 손목 띠", "d": "11월 바닷바람 속 축제의 손목 띠. 소금기가 살짝 배어 있다.", "h": "늦가을 축제가 열리는 운동장", "at": {"area": "^대운동장$"}, "en": {"n": "Haeseong festival wristband", "d": "A wristband from the November festival in the sea breeze, faintly salty.", "h": "The field for the late autumn festival"}}
+  {
+   "id": "dolphin",
+   "icon": "🐬",
+   "n": "돌고래 배지",
+   "d": "학교 마스코트 돌고래 배지. 수영 실력은 배지가 대신 해 준다.",
+   "h": "동아리방이 모인 학생 건물",
+   "at": {
+    "near": "^학생회관$"
+   },
+   "en": {
+    "n": "Dolphin badge",
+    "d": "A badge of the dolphin mascot. It does the swimming for you.",
+    "h": "The student building full of club rooms"
+   }
+  },
+  {
+   "id": "haewang",
+   "icon": "⛵",
+   "n": "해왕호 미니어처",
+   "d": "1958년 학교 첫 실습선, 55톤 해왕호를 손바닥만 하게 줄인 모형.",
+   "h": "학교 살림을 맡아 보는 본부",
+   "at": {
+    "near": "^대학본부$"
+   },
+   "en": {
+    "n": "Haewang model",
+    "d": "A palm-sized model of Haewang, the 55-ton first training ship from 1958.",
+    "h": "The headquarters that runs the school"
+   }
+  },
+  {
+   "id": "knot",
+   "icon": "🪢",
+   "n": "이름 있는 매듭",
+   "d": "부두에서 주운 밧줄 매듭. 이름을 외우면 실습 점수가 오른다는 말이 있다.",
+   "h": "배가 밧줄에 묶여 쉬는 물가",
+   "at": {
+    "spot": "pier"
+   },
+   "en": {
+    "n": "Named knot",
+    "d": "A rope knot from the pier. They say learning its name boosts your training grade.",
+    "h": "Where ships rest tied to their moorings"
+   }
+  },
+  {
+   "id": "voyage",
+   "icon": "🗓️",
+   "n": "다음 항해 일정표",
+   "d": "세계로호 부두 게시판에서 떨어진 일정표. 기항지에 동그라미가 쳐져 있다.",
+   "h": "가장 큰 실습선이 대는 자리",
+   "at": {
+    "spot": "segero"
+   },
+   "en": {
+    "n": "Next voyage schedule",
+    "d": "A schedule fallen from the Segero pier board, ports of call circled.",
+    "h": "Where the biggest training ship docks"
+   }
+  },
+  {
+   "id": "stamps",
+   "icon": "🛂",
+   "n": "기항지 스탬프 수첩",
+   "d": "싱가포르, 호주, 인도 항구 도장이 찍힌 실습 수첩.",
+   "h": "4,701톤 배 이름을 단 건물",
+   "at": {
+    "near": "^새누리관$"
+   },
+   "en": {
+    "n": "Port stamp notebook",
+    "d": "A training notebook stamped at ports in Singapore, Australia and India.",
+    "h": "The building named for a 4,701-ton ship"
+   }
+  },
+  {
+   "id": "compass",
+   "icon": "🧭",
+   "n": "항해 나침반",
+   "d": "해사과학관 책상 서랍에서 나온 나침반. 바늘은 늘 다음 수업 쪽을 가리킨다.",
+   "h": "항해 수업이 열리는 건물",
+   "at": {
+    "near": "^해사과학관$"
+   },
+   "en": {
+    "n": "Navigation compass",
+    "d": "A compass from a desk drawer in the Maritime Science Building. The needle always points to your next class.",
+    "h": "The building where navigation is taught"
+   }
+  },
+  {
+   "id": "wrench",
+   "icon": "🔧",
+   "n": "배 병원 렌치",
+   "d": "선박수리지원센터에서 쓰는 커다란 렌치. 배도 아프면 고쳐야 한다.",
+   "h": "아픈 배도 진료를 받으러 오는 곳",
+   "at": {
+    "near": "^선박수리지원센터$"
+   },
+   "en": {
+    "n": "Ship hospital wrench",
+    "d": "A big wrench from the Ship Repair Center. Ships need fixing when they're sick too.",
+    "h": "Where even ships go to see a doctor"
+   }
+  },
+  {
+   "id": "cap",
+   "icon": "🧢",
+   "n": "해군 학군단 모자",
+   "d": "1999년부터 이어 온 해군 학군단의 흰 모자.",
+   "h": "흰 모자 후보생들이 모이는 건물",
+   "at": {
+    "near": "^학생군사교육단$"
+   },
+   "en": {
+    "n": "Navy ROTC cap",
+    "d": "A white cap from the Navy ROTC unit, running here since 1999.",
+    "h": "Where the white-capped cadets gather"
+   }
+  },
+  {
+   "id": "feather",
+   "icon": "🪶",
+   "n": "갈매기 깃털",
+   "d": "고하도가 보이는 언덕에서 주운 깃털. 시험 기간 밤의 알람 주인 것이다.",
+   "h": "섬이 내려다보이는 언덕 위",
+   "at": {
+    "spot": "hill"
+   },
+   "en": {
+    "n": "Gull feather",
+    "d": "A feather from the hill facing Gohado, dropped by one of your exam-night alarms.",
+    "h": "Up on the hill overlooking an island"
+   }
+  },
+  {
+   "id": "cablecar",
+   "icon": "🚡",
+   "n": "케이블카 엽서",
+   "d": "북항에서 유달산 넘어 고하도까지, 3.23km 하늘길을 그린 엽서.",
+   "h": "학교로 들어서는 첫 문 근처",
+   "at": {
+    "spot": "gate"
+   },
+   "en": {
+    "n": "Cable car postcard",
+    "d": "A postcard of the 3.23 km sky route from Bukhang over Yudalsan to Gohado.",
+    "h": "Near the first gate into campus"
+   }
+  },
+  {
+   "id": "band",
+   "icon": "🎟️",
+   "n": "해성대동제 손목 띠",
+   "d": "11월 바닷바람 속 축제의 손목 띠. 소금기가 살짝 배어 있다.",
+   "h": "늦가을 축제가 열리는 운동장",
+   "at": {
+    "area": "^대운동장$"
+   },
+   "en": {
+    "n": "Haeseong festival wristband",
+    "d": "A wristband from the November festival in the sea breeze, faintly salty.",
+    "h": "The field for the late autumn festival"
+   }
+  },
+  {
+   "id": "quietshipcard",
+   "icon": "📋",
+   "n": "모형 배 관찰 카드",
+   "d": "가상 전시의 관찰 카드. 빈칸에는 0 대신 미측정이라고 적혀 있다. 게임 창작 수집품이다.",
+   "h": "해양공학관 건물 바깥",
+   "at": {
+    "near": "^해양공학관$"
+   },
+   "en": {
+    "n": "Model ship observation card",
+    "d": "A fictional exhibition card. Its empty measurement field says unmeasured rather than zero.",
+    "h": "Outside Ocean Engineering Hall"
+   }
+  }
  ],
  "folks": [
   {
@@ -288,13 +628,76 @@
      "Someone found a compass in a desk drawer here. The needle supposedly points to your next class. True?"
     ]
    }
+  },
+  {
+   "id": "quietshipstudent",
+   "icon": "🧑‍🔧",
+   "n": "모형 배 전시 준비생",
+   "role": "가상의 미래 해양모빌리티 전시를 준비하는 학생",
+   "at": {
+    "near": "^해양공학관$"
+   },
+   "trail": "quietship",
+   "find": "quietshipcard",
+   "lines": [
+    "모형 배를 만들었는데요, 발표 제목은 벌써 정했는데 데이터가 아직 안 왔어요.",
+    "우리 학교는 친환경 선박이랑 스마트 조선 기술도 가르쳐요. 오늘은 진짜 설비 말고 가상의 모형 이야기만 해요.",
+    "관찰 기록 세 장을 확인하고 도서관에서 설명을 완성해 주실래요?",
+    "빈칸을 0으로 채우는 순간 제 발표도 바다에 빠지는 거예요."
+   ],
+   "after": [
+    "덕분에 모르는 것도 당당하게 모른다고 적었어요. 전시가 더 믿음직해졌네요.",
+    "다음 전시 제목은 정했습니다. 미측정의 아름다움! 농담이에요."
+   ],
+   "en": {
+    "n": "Model ship exhibition student",
+    "role": "A fictional student preparing a future ocean mobility exhibition",
+    "lines": [
+     "We built a model ship. Our presentation title is ready, but the data isn't.",
+     "Our university teaches greener ships and smart shipbuilding. Today we're only talking about fictional models, not real equipment.",
+     "Could you check three observation cards and finish the display at the library?",
+     "If I turn blank fields into zeroes, my whole presentation is going overboard."
+    ],
+    "after": [
+     "Thanks to you, we can admit what we don't know. The display feels more trustworthy now.",
+     "I've picked our next exhibition title: The Beauty of Unmeasured Data! Just kidding."
+    ]
+   }
   }
  ],
  "clubs": [
-  {"n": "관악단", "d": "학생회관에 합주실을 둔 관악단. 행사 날이면 금관 소리가 바다 쪽까지 퍼진다.", "en": {"n": "Wind band", "d": "The wind band keeps its rehearsal room in the Student Center. On event days the brass carries out toward the sea."}},
-  {"n": "탁구 동아리 OH! 탁구", "d": "학생회관 탁구장에서 공을 주고받는다. 랠리가 길어지면 구경꾼이 모인다.", "en": {"n": "OH! Takgu table tennis club", "d": "They trade shots in the Student Center table tennis room. Long rallies draw a crowd."}},
-  {"n": "사진 동아리 I lens you", "d": "렌즈 너머로 학교와 바다를 담는다. 실습선이 들어오는 날은 좋은 출사 날이다.", "en": {"n": "I lens you photography club", "d": "They frame the school and the sea through the lens. The day the training ship comes in is a good day to shoot."}},
-  {"n": "체스 동아리 체크 메이트", "d": "한 수 한 수 오래 생각한다. 처음 온 사람과는 말 움직이는 법부터 같이 둔다.", "en": {"n": "Checkmate chess club", "d": "Every move gets a long think. With newcomers they start from how each piece moves."}},
+  {
+   "n": "관악단",
+   "d": "학생회관에 합주실을 둔 관악단. 행사 날이면 금관 소리가 바다 쪽까지 퍼진다.",
+   "en": {
+    "n": "Wind band",
+    "d": "The wind band keeps its rehearsal room in the Student Center. On event days the brass carries out toward the sea."
+   }
+  },
+  {
+   "n": "탁구 동아리 OH! 탁구",
+   "d": "학생회관 탁구장에서 공을 주고받는다. 랠리가 길어지면 구경꾼이 모인다.",
+   "en": {
+    "n": "OH! Takgu table tennis club",
+    "d": "They trade shots in the Student Center table tennis room. Long rallies draw a crowd."
+   }
+  },
+  {
+   "n": "사진 동아리 I lens you",
+   "d": "렌즈 너머로 학교와 바다를 담는다. 실습선이 들어오는 날은 좋은 출사 날이다.",
+   "en": {
+    "n": "I lens you photography club",
+    "d": "They frame the school and the sea through the lens. The day the training ship comes in is a good day to shoot."
+   }
+  },
+  {
+   "n": "체스 동아리 체크 메이트",
+   "d": "한 수 한 수 오래 생각한다. 처음 온 사람과는 말 움직이는 법부터 같이 둔다.",
+   "en": {
+    "n": "Checkmate chess club",
+    "d": "Every move gets a long think. With newcomers they start from how each piece moves."
+   }
+  },
   null,
   null
  ]

@@ -35,3 +35,9 @@
 
 - 동아리: 국립목포해양대학교 동아리 위치(학생회관 동아리방 목록) https://www.mmu.ac.kr/main/contents/circle03 , 동아리 개요 https://www.mmu.ac.kr/main/menu/circle (목록에 분과 설명이 없어 I lens you, 체크 메이트는 이름으로 분야를 짐작함. 과학, 요리 칸은 기본 천막)
 - 응원단: 공개 자료(학교 홈페이지, 언론)에서 이름을 확인하지 못해 응원단(cheer)은 넣지 않았다(2026-12-04). 행사는 lore.json seasons에 있고 출처는 위 표.
+
+## 소리 없는 배의 설계도 (2026-12-05)
+
+- 첨단해양모빌리티학과 교육목표: https://mobility.mmu.ac.kr/S10/contents/eduGole (2026-12-05 확인). 친환경 선박 및 스마트 조선 교육을 소재로 사용했다.
+- 해양공과대학 소개: https://mobility.mmu.ac.kr/admission/contents/engineer (2026-12-05 확인). 캠퍼스 건물 위치는 기존 campus.json을 사용한다.
+- 모형 A, B, C와 전시, 등장 학생, 수집 카드는 게임 창작이다. 실제 선박 성능 또는 학교의 시험 결과가 아니며 실제 장비 조작을 요구하지 않는다.
