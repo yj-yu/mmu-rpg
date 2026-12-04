@@ -19,3 +19,16 @@
 | 세계로호가 세계 해양대학 실습선 중 최대, 서신동과 온금동을 거쳐 1976년 죽교동, 실습 항해 기항지 | 한국어 위키백과 「국립목포해양대학교」 https://ko.wikipedia.org/wiki/국립목포해양대학교 |
 | 승선생활관, 해사계열 학생의 생활관 생활 | 한국민족문화대백과사전 https://encykorea.aks.ac.kr/Article/E0018742 |
 | 2026년 해성대동제(11월 10~11일), 게임 속 이달의 행사 | https://www.dtoday.co.kr/news/articleView.html?idxno=801317 |
+
+## 이야기 길(tales.json)
+
+`content/tales.json`(이야기 길 3개, 명물 11개)에 쓴 사실의 출처. 문장은 새로 썼다.
+
+| 내용 | 출처 |
+| --- | --- |
+| 1950년 4월 개교와 항해과 15명, 1958년 해왕호 약 55톤, 서신동과 온금동을 거쳐 1976년 죽교동, 1999년 해군 학군단, 2011년 해사대학과 해양공과대학, 세계로호가 세계 해양대학 실습선 가운데 최대, 실습 항해 기항지 | https://ko.wikipedia.org/wiki/국립목포해양대학교 |
+| 새누리호 2003년 4월 첫 항해와 4,701톤, 2023년 11월 '국립', 주소 해양대학로 91 | 한국민족문화대백과사전 https://encykorea.aks.ac.kr/Article/E0018742 |
+| 세계로호 9,196톤, 133m, 239명, 2018년 12월 인도, 2016년 해군사관학부, 2020년 2월 선박수리지원센터 | https://www.mmu.ac.kr/eng/contents/divisCadtTrainShip , https://www.mmu.ac.kr/eng/contents/univHistory |
+| 목포해상케이블카(2019년, 북항에서 유달산 넘어 고하도 3.23km, 북항 승강장 주소 해양대학로) | 비즈한국 https://bizhankook.com/bk/article/23729 |
+| 해성대동제 11월 | https://www.dtoday.co.kr/news/articleView.html?idxno=801317 |
+| 마스코트 돌고래, 건물 이름(새누리관, 세계로관, 유달관), 부두와 언덕 자리 | school.js, OpenStreetMap(campus.json), content/roles.json |
