@@ -32,3 +32,5 @@
 | 목포해상케이블카(2019년, 북항에서 유달산 넘어 고하도 3.23km, 북항 승강장 주소 해양대학로) | 비즈한국 https://bizhankook.com/bk/article/23729 |
 | 해성대동제 11월 | https://www.dtoday.co.kr/news/articleView.html?idxno=801317 |
 | 마스코트 돌고래, 건물 이름(새누리관, 세계로관, 유달관), 부두와 언덕 자리 | school.js, OpenStreetMap(campus.json), content/roles.json |
+
+- 동아리: 국립목포해양대학교 동아리 위치(학생회관 동아리방 목록) https://www.mmu.ac.kr/main/contents/circle03 , 동아리 개요 https://www.mmu.ac.kr/main/menu/circle (목록에 분과 설명이 없어 I lens you, 체크 메이트는 이름으로 분야를 짐작함. 과학, 요리 칸은 기본 천막)

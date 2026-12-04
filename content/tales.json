@@ -267,5 +267,13 @@
     ]
    }
   }
+ ],
+ "clubs": [
+  {"n": "관악단", "d": "학생회관에 합주실을 둔 관악단. 행사 날이면 금관 소리가 바다 쪽까지 퍼진다.", "en": {"n": "Wind band", "d": "The wind band keeps its rehearsal room in the Student Center. On event days the brass carries out toward the sea."}},
+  {"n": "탁구 동아리 OH! 탁구", "d": "학생회관 탁구장에서 공을 주고받는다. 랠리가 길어지면 구경꾼이 모인다.", "en": {"n": "OH! Takgu table tennis club", "d": "They trade shots in the Student Center table tennis room. Long rallies draw a crowd."}},
+  {"n": "사진 동아리 I lens you", "d": "렌즈 너머로 학교와 바다를 담는다. 실습선이 들어오는 날은 좋은 출사 날이다.", "en": {"n": "I lens you photography club", "d": "They frame the school and the sea through the lens. The day the training ship comes in is a good day to shoot."}},
+  {"n": "체스 동아리 체크 메이트", "d": "한 수 한 수 오래 생각한다. 처음 온 사람과는 말 움직이는 법부터 같이 둔다.", "en": {"n": "Checkmate chess club", "d": "Every move gets a long think. With newcomers they start from how each piece moves."}},
+  null,
+  null
  ]
 }
