@@ -205,3 +205,5 @@ window.SCHOOL.menu = [["낙지볶음", "Spicy stir-fried octopus", "🐙", 1.17,
 
 /* 화면(공용 갈래 줄 campus-dock.js): 학교 대표 기능을 아래 줄에 바로 꺼내 둔다 */
 window.SCHOOL.ui = Object.assign({ pin: ["fishing"] }, window.SCHOOL.ui || {});
+// school-facades: 건물 외벽 종류(campus-facades.js가 읽는다). 근거: 학교 영문 누리집 시설 안내와 위키미디어 공용(국립목포해양대 본관 사진)에서 외벽 재료 묘사는 찾지 못함. 바닷가 공학 캠퍼스라 콘크리트를 바탕으로 벽돌을 섞고, 본부는 화강석, 새 융합 건물은 유리로 둠
+window.SCHOOL.facades = { mix: { ribbon: .5, brick: .35, glass: .1, stone: .05 }, names: [["대학본부","stone"], ["중앙도서관","stone"], ["글로벌창의융합관|미래융복합관|창업지원관","glass"], ["기관공장|공학실습관|선박수리지원센터|체력단련실","ribbon"], ["실내체육관|학생회관|학생쉼터","ribbon"]] };
