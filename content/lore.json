@@ -36,5 +36,22 @@
   {"id": "autumn", "months": [10, 11], "icon": "🌊", "t": "가을 바닷바람", "en": "Autumn sea breeze", "hint": "새누리관 지나 바닷바람 맞기", "hintEn": "Walk past Saenuri Hall and feel the sea breeze", "rx": "새누리관", "xp": 50, "say": "실습선 새누리호가 4,701톤이래요. 가을 바닷바람 맞으며 보면 크기가 실감 나요.", "sayEn": "The training ship Saenuri is 4,701 tons. Seen in the autumn sea breeze, the size really sinks in."},
   {"id": "ship", "months": [12], "icon": "🚢", "t": "세계로호가 온 달", "en": "The month Segyero arrived", "hint": "세계로관 들러 보기", "hintEn": "Stop by Segyero Hall", "rx": "세계로관", "xp": 60, "say": "실습선 세계로호가 2018년 12월에 학교로 왔대요. 9,196톤짜리 큰 선물이었죠.", "sayEn": "The training ship Segyero arrived in December 2018. A 9,196-ton present."},
   {"id": "winter", "months": [1, 2], "icon": "❄️", "t": "겨울 방학", "en": "Winter break", "hint": "생활관에서 다음 학기 준비하기", "hintEn": "Get ready for next semester in the dorms", "kind": "dorm", "xp": 50, "say": "방학엔 생활관이 조용해요. 남은 사람들은 다음 승선 실습 얘기만 해요.", "sayEn": "The dorms are quiet over break. The ones who stayed only talk about the next sea training."}
- ]
+ ],
+ "fortune": {
+  "lines": [
+   {"t": "오늘은 바람이 순해서 머리 손질이 버틴다.", "en": "The wind is gentle today. Your hair might survive."},
+   {"t": "갈매기 알람이 딱 맞는 시간에 울린다.", "en": "The gull alarm goes off at exactly the right time."},
+   {"t": "승선 실습 일정표에서 가 보고 싶던 기항지를 찾는다.", "en": "You find the port you've been hoping for on the sea training schedule."},
+   {"t": "유달산 꼭대기에서 다도해 섬이 줄지어 보이는 맑은 날.", "en": "Clear enough to see the islands line up from the top of Yudalsan."},
+   {"t": "매듭 이름이 하나 더 머리에 남는다.", "en": "One more knot name sticks in your head."},
+   {"t": "목포대교 불빛 아래서 과제 아이디어가 떠오른다.", "en": "Under the Mokpo Bridge lights, an assignment idea comes to you."}
+  ],
+  "items": [
+   {"i": "🐬", "n": "돌고래 열쇠고리", "en": {"n": "Dolphin keychain"}},
+   {"i": "🍤", "n": "목포 바다 음식 지도", "en": {"n": "Mokpo seafood map"}},
+   {"i": "🚢", "n": "세계로호 엽서", "en": {"n": "Segero postcard"}},
+   {"i": "⚓", "n": "작은 닻 배지", "en": {"n": "Little anchor pin"}},
+   {"i": "🧥", "n": "바람막이 점퍼", "en": {"n": "Windbreaker"}}
+  ]
+ }
 }

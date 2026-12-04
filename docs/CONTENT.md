@@ -34,3 +34,4 @@
 | 마스코트 돌고래, 건물 이름(새누리관, 세계로관, 유달관), 부두와 언덕 자리 | school.js, OpenStreetMap(campus.json), content/roles.json |
 
 - 동아리: 국립목포해양대학교 동아리 위치(학생회관 동아리방 목록) https://www.mmu.ac.kr/main/contents/circle03 , 동아리 개요 https://www.mmu.ac.kr/main/menu/circle (목록에 분과 설명이 없어 I lens you, 체크 메이트는 이름으로 분야를 짐작함. 과학, 요리 칸은 기본 천막)
+- 응원단: 공개 자료(학교 홈페이지, 언론)에서 이름을 확인하지 못해 응원단(cheer)은 넣지 않았다(2026-12-04). 행사는 lore.json seasons에 있고 출처는 위 표.

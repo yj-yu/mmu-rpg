@@ -123,17 +123,17 @@
   }
  ],
  "finds": [
-  {"id": "dolphin", "icon": "🐬", "n": "돌고래 배지", "d": "학교 마스코트 돌고래 배지. 수영 실력은 배지가 대신 해 준다.", "at": {"near": "^학생회관$"}, "en": {"n": "Dolphin badge", "d": "A badge of the dolphin mascot. It does the swimming for you."}},
-  {"id": "haewang", "icon": "⛵", "n": "해왕호 미니어처", "d": "1958년 학교 첫 실습선, 55톤 해왕호를 손바닥만 하게 줄인 모형.", "at": {"near": "^대학본부$"}, "en": {"n": "Haewang model", "d": "A palm-sized model of Haewang, the 55-ton first training ship from 1958."}},
-  {"id": "knot", "icon": "🪢", "n": "이름 있는 매듭", "d": "부두에서 주운 밧줄 매듭. 이름을 외우면 실습 점수가 오른다는 말이 있다.", "at": {"spot": "pier"}, "en": {"n": "Named knot", "d": "A rope knot from the pier. They say learning its name boosts your training grade."}},
-  {"id": "voyage", "icon": "🗓️", "n": "다음 항해 일정표", "d": "세계로호 부두 게시판에서 떨어진 일정표. 기항지에 동그라미가 쳐져 있다.", "at": {"spot": "segero"}, "en": {"n": "Next voyage schedule", "d": "A schedule fallen from the Segero pier board, ports of call circled."}},
-  {"id": "stamps", "icon": "🛂", "n": "기항지 스탬프 수첩", "d": "싱가포르, 호주, 인도 항구 도장이 찍힌 실습 수첩.", "at": {"near": "^새누리관$"}, "en": {"n": "Port stamp notebook", "d": "A training notebook stamped at ports in Singapore, Australia and India."}},
-  {"id": "compass", "icon": "🧭", "n": "항해 나침반", "d": "해사과학관 책상 서랍에서 나온 나침반. 바늘은 늘 다음 수업 쪽을 가리킨다.", "at": {"near": "^해사과학관$"}, "en": {"n": "Navigation compass", "d": "A compass from a desk drawer in the Maritime Science Building. The needle always points to your next class."}},
-  {"id": "wrench", "icon": "🔧", "n": "배 병원 렌치", "d": "선박수리지원센터에서 쓰는 커다란 렌치. 배도 아프면 고쳐야 한다.", "at": {"near": "^선박수리지원센터$"}, "en": {"n": "Ship hospital wrench", "d": "A big wrench from the Ship Repair Center. Ships need fixing when they're sick too."}},
-  {"id": "cap", "icon": "🧢", "n": "해군 학군단 모자", "d": "1999년부터 이어 온 해군 학군단의 흰 모자.", "at": {"near": "^학생군사교육단$"}, "en": {"n": "Navy ROTC cap", "d": "A white cap from the Navy ROTC unit, running here since 1999."}},
-  {"id": "feather", "icon": "🪶", "n": "갈매기 깃털", "d": "고하도가 보이는 언덕에서 주운 깃털. 시험 기간 밤의 알람 주인 것이다.", "at": {"spot": "hill"}, "en": {"n": "Gull feather", "d": "A feather from the hill facing Gohado, dropped by one of your exam-night alarms."}},
-  {"id": "cablecar", "icon": "🚡", "n": "케이블카 엽서", "d": "북항에서 유달산 넘어 고하도까지, 3.23km 하늘길을 그린 엽서.", "at": {"spot": "gate"}, "en": {"n": "Cable car postcard", "d": "A postcard of the 3.23 km sky route from Bukhang over Yudalsan to Gohado."}},
-  {"id": "band", "icon": "🎟️", "n": "해성대동제 손목 띠", "d": "11월 바닷바람 속 축제의 손목 띠. 소금기가 살짝 배어 있다.", "at": {"area": "^대운동장$"}, "en": {"n": "Haeseong festival wristband", "d": "A wristband from the November festival in the sea breeze, faintly salty."}}
+  {"id": "dolphin", "icon": "🐬", "n": "돌고래 배지", "d": "학교 마스코트 돌고래 배지. 수영 실력은 배지가 대신 해 준다.", "h": "동아리방이 모인 학생 건물", "at": {"near": "^학생회관$"}, "en": {"n": "Dolphin badge", "d": "A badge of the dolphin mascot. It does the swimming for you.", "h": "The student building full of club rooms"}},
+  {"id": "haewang", "icon": "⛵", "n": "해왕호 미니어처", "d": "1958년 학교 첫 실습선, 55톤 해왕호를 손바닥만 하게 줄인 모형.", "h": "학교 살림을 맡아 보는 본부", "at": {"near": "^대학본부$"}, "en": {"n": "Haewang model", "d": "A palm-sized model of Haewang, the 55-ton first training ship from 1958.", "h": "The headquarters that runs the school"}},
+  {"id": "knot", "icon": "🪢", "n": "이름 있는 매듭", "d": "부두에서 주운 밧줄 매듭. 이름을 외우면 실습 점수가 오른다는 말이 있다.", "h": "배가 밧줄에 묶여 쉬는 물가", "at": {"spot": "pier"}, "en": {"n": "Named knot", "d": "A rope knot from the pier. They say learning its name boosts your training grade.", "h": "Where ships rest tied to their moorings"}},
+  {"id": "voyage", "icon": "🗓️", "n": "다음 항해 일정표", "d": "세계로호 부두 게시판에서 떨어진 일정표. 기항지에 동그라미가 쳐져 있다.", "h": "가장 큰 실습선이 대는 자리", "at": {"spot": "segero"}, "en": {"n": "Next voyage schedule", "d": "A schedule fallen from the Segero pier board, ports of call circled.", "h": "Where the biggest training ship docks"}},
+  {"id": "stamps", "icon": "🛂", "n": "기항지 스탬프 수첩", "d": "싱가포르, 호주, 인도 항구 도장이 찍힌 실습 수첩.", "h": "4,701톤 배 이름을 단 건물", "at": {"near": "^새누리관$"}, "en": {"n": "Port stamp notebook", "d": "A training notebook stamped at ports in Singapore, Australia and India.", "h": "The building named for a 4,701-ton ship"}},
+  {"id": "compass", "icon": "🧭", "n": "항해 나침반", "d": "해사과학관 책상 서랍에서 나온 나침반. 바늘은 늘 다음 수업 쪽을 가리킨다.", "h": "항해 수업이 열리는 건물", "at": {"near": "^해사과학관$"}, "en": {"n": "Navigation compass", "d": "A compass from a desk drawer in the Maritime Science Building. The needle always points to your next class.", "h": "The building where navigation is taught"}},
+  {"id": "wrench", "icon": "🔧", "n": "배 병원 렌치", "d": "선박수리지원센터에서 쓰는 커다란 렌치. 배도 아프면 고쳐야 한다.", "h": "아픈 배도 진료를 받으러 오는 곳", "at": {"near": "^선박수리지원센터$"}, "en": {"n": "Ship hospital wrench", "d": "A big wrench from the Ship Repair Center. Ships need fixing when they're sick too.", "h": "Where even ships go to see a doctor"}},
+  {"id": "cap", "icon": "🧢", "n": "해군 학군단 모자", "d": "1999년부터 이어 온 해군 학군단의 흰 모자.", "h": "흰 모자 후보생들이 모이는 건물", "at": {"near": "^학생군사교육단$"}, "en": {"n": "Navy ROTC cap", "d": "A white cap from the Navy ROTC unit, running here since 1999.", "h": "Where the white-capped cadets gather"}},
+  {"id": "feather", "icon": "🪶", "n": "갈매기 깃털", "d": "고하도가 보이는 언덕에서 주운 깃털. 시험 기간 밤의 알람 주인 것이다.", "h": "섬이 내려다보이는 언덕 위", "at": {"spot": "hill"}, "en": {"n": "Gull feather", "d": "A feather from the hill facing Gohado, dropped by one of your exam-night alarms.", "h": "Up on the hill overlooking an island"}},
+  {"id": "cablecar", "icon": "🚡", "n": "케이블카 엽서", "d": "북항에서 유달산 넘어 고하도까지, 3.23km 하늘길을 그린 엽서.", "h": "학교로 들어서는 첫 문 근처", "at": {"spot": "gate"}, "en": {"n": "Cable car postcard", "d": "A postcard of the 3.23 km sky route from Bukhang over Yudalsan to Gohado.", "h": "Near the first gate into campus"}},
+  {"id": "band", "icon": "🎟️", "n": "해성대동제 손목 띠", "d": "11월 바닷바람 속 축제의 손목 띠. 소금기가 살짝 배어 있다.", "h": "늦가을 축제가 열리는 운동장", "at": {"area": "^대운동장$"}, "en": {"n": "Haeseong festival wristband", "d": "A wristband from the November festival in the sea breeze, faintly salty.", "h": "The field for the late autumn festival"}}
  ],
  "folks": [
   {
@@ -152,6 +152,10 @@
     "요즘 매듭 이름 외우는 중인데 하나를 떨어뜨렸어. 보이면 주워 가.",
     "건물 이름이랑 배 이름 맞춰 보는 길도 있어. 새누리관에서 시작해 봐."
    ],
+   "after": [
+    "세계로호까지 봤구나. 두 배를 나란히 떠올려 보면 이 학교가 얼마나 커졌는지 알 거야.",
+    "다음 승선 실습 때 저 배 타고 나가 봐. 돌아오면 수첩에 도장이 잔뜩 늘어 있을걸."
+   ],
    "en": {
     "n": "Saenuri pier senior",
     "role": "A junior who guards the ship while memorizing knot names",
@@ -160,6 +164,10 @@
      "The school's first training ship, the Haewang, was 55 tons. Next to this one it'd look like a toy.",
      "I'm memorizing knot names and dropped one somewhere. Grab it if you see it.",
      "There's a walk that matches building names to ship names. Start at Saenuri Hall."
+    ],
+    "after": [
+     "You saw Segero too. Picture the two ships side by side and you'll see how much this school has grown.",
+     "Sail out on her for your next sea training. You'll come back with a notebook full of new stamps."
     ]
    }
   },
@@ -179,6 +187,9 @@
     "갈매기 깃털이 여기저기 떨어져 있어요. 학생들은 밤에 우는 저 녀석들이 알람인지 자장가인지 모르겠대요.",
     "바람 따라 유달관 지나 운동장까지 천천히 걸어 봐요. 머리 손질은 포기하고요."
    ],
+   "after": [
+    "바람 따라 운동장까지 다 걸었구먼요. 11월 축제 날엔 거기 바닷바람이 제일 세요. 목도리 챙겨요."
+   ],
    "en": {
     "n": "Hilltop walker",
     "role": "A neighbor who climbs the campus hill every evening to look at the sea",
@@ -187,6 +198,9 @@
      "Since 2019 a cable car runs from Bukhang over Yudalsan to Gohado. Even its station address is Haeyangdaehak-ro.",
      "Gull feathers turn up all over. Students can't tell if the night cries are an alarm or a lullaby.",
      "Follow the wind past Yudal Hall down to the field. Just give up on your hair."
+    ],
+    "after": [
+     "You followed the wind all the way to the field. On the November festival day the sea breeze is strongest there. Bring a scarf."
     ]
    }
   },
@@ -206,6 +220,10 @@
     "1950년 개교할 때 학생이 항해과 열다섯 명뿐이었다고 들었습니다. 지금 보면 믿기 어렵습니다.",
     "학교 역사가 궁금하시면 정문에서 출발해 보십시오. 아, 근처에 흰 모자가 하나 떨어져 있던데 제 것은 아닙니다."
    ],
+   "after": [
+    "선박수리지원센터까지 오셨습니까. 열다섯 명으로 시작한 학교가 이제 배 병원까지 갖췄습니다.",
+    "다음엔 새누리호 부두에도 가 보십시오. 학교 역사는 바다 쪽으로 이어집니다."
+   ],
    "en": {
     "n": "Navy ROTC cadet",
     "role": "A cadet who keeps a neatly pressed uniform",
@@ -214,6 +232,10 @@
      "The school has hosted the Navy ROTC since 1999. A Naval Officer Program was added in 2016.",
      "I heard that when it opened in 1950 there were only fifteen navigation students. Hard to believe now.",
      "If you're curious about the school's past, start from the main gate. Oh, there's a white cap lying nearby. Not mine."
+    ],
+    "after": [
+     "You reached the Ship Repair Center. A school that began with fifteen students now even has a hospital for ships.",
+     "Try the Saenuri pier next time. The school's history continues out toward the sea."
     ]
    }
   },
