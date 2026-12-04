@@ -134,5 +134,138 @@
   {"id": "feather", "icon": "🪶", "n": "갈매기 깃털", "d": "고하도가 보이는 언덕에서 주운 깃털. 시험 기간 밤의 알람 주인 것이다.", "at": {"spot": "hill"}, "en": {"n": "Gull feather", "d": "A feather from the hill facing Gohado, dropped by one of your exam-night alarms."}},
   {"id": "cablecar", "icon": "🚡", "n": "케이블카 엽서", "d": "북항에서 유달산 넘어 고하도까지, 3.23km 하늘길을 그린 엽서.", "at": {"spot": "gate"}, "en": {"n": "Cable car postcard", "d": "A postcard of the 3.23 km sky route from Bukhang over Yudalsan to Gohado."}},
   {"id": "band", "icon": "🎟️", "n": "해성대동제 손목 띠", "d": "11월 바닷바람 속 축제의 손목 띠. 소금기가 살짝 배어 있다.", "at": {"area": "^대운동장$"}, "en": {"n": "Haeseong festival wristband", "d": "A wristband from the November festival in the sea breeze, faintly salty."}}
+ ],
+ "folks": [
+  {
+   "id": "deckhand",
+   "icon": "⚓",
+   "n": "새누리호 부두 실습 선배",
+   "role": "밧줄 매듭 이름을 외우며 배를 지키는 3학년",
+   "at": {
+    "spot": "pier"
+   },
+   "trail": "shipnames",
+   "find": "knot",
+   "lines": [
+    "어이, 부두까지 왔네. 저 배가 새누리호야. 2003년 4월에 첫 항해를 나갔지.",
+    "학교 첫 실습선 해왕호는 55톤이었대. 지금 이 배랑 나란히 세우면 장난감 같을걸.",
+    "요즘 매듭 이름 외우는 중인데 하나를 떨어뜨렸어. 보이면 주워 가.",
+    "건물 이름이랑 배 이름 맞춰 보는 길도 있어. 새누리관에서 시작해 봐."
+   ],
+   "en": {
+    "n": "Saenuri pier senior",
+    "role": "A junior who guards the ship while memorizing knot names",
+    "lines": [
+     "Hey, you made it to the pier. That's the Saenuri. Her first voyage was in April 2003.",
+     "The school's first training ship, the Haewang, was 55 tons. Next to this one it'd look like a toy.",
+     "I'm memorizing knot names and dropped one somewhere. Grab it if you see it.",
+     "There's a walk that matches building names to ship names. Start at Saenuri Hall."
+    ]
+   }
+  },
+  {
+   "id": "hillwalker",
+   "icon": "🌬️",
+   "n": "언덕 산책 주민",
+   "role": "저녁마다 캠퍼스 언덕에 올라 바다를 보는 동네 어르신",
+   "at": {
+    "spot": "hill"
+   },
+   "trail": "yudalwind",
+   "find": "feather",
+   "lines": [
+    "여기 서면 고하도가 훤히 보이지요. 바람이 좀 세도 이 맛에 올라와요.",
+    "2019년부터 북항에서 유달산 넘어 고하도까지 케이블카가 다녀요. 승강장 주소도 해양대학로라더구먼.",
+    "갈매기 깃털이 여기저기 떨어져 있어요. 학생들은 밤에 우는 저 녀석들이 알람인지 자장가인지 모르겠대요.",
+    "바람 따라 유달관 지나 운동장까지 천천히 걸어 봐요. 머리 손질은 포기하고요."
+   ],
+   "en": {
+    "n": "Hilltop walker",
+    "role": "A neighbor who climbs the campus hill every evening to look at the sea",
+    "lines": [
+     "From here you can see Gohado clearly. The wind's strong, but that's why I come up.",
+     "Since 2019 a cable car runs from Bukhang over Yudalsan to Gohado. Even its station address is Haeyangdaehak-ro.",
+     "Gull feathers turn up all over. Students can't tell if the night cries are an alarm or a lullaby.",
+     "Follow the wind past Yudal Hall down to the field. Just give up on your hair."
+    ]
+   }
+  },
+  {
+   "id": "navycadet",
+   "icon": "🎖️",
+   "n": "해군 학군단 후보생",
+   "role": "제복을 반듯하게 다려 입는 학군단 후보생",
+   "at": {
+    "near": "^학생군사교육단$"
+   },
+   "trail": "fifteen",
+   "find": "cap",
+   "lines": [
+    "안녕하십니까. 해군 학군단 후보생입니다. 길을 찾으시는 중입니까?",
+    "학교가 해군 학군단을 맡은 건 1999년부터입니다. 2016년에는 해군사관학부도 생겼습니다.",
+    "1950년 개교할 때 학생이 항해과 열다섯 명뿐이었다고 들었습니다. 지금 보면 믿기 어렵습니다.",
+    "학교 역사가 궁금하시면 정문에서 출발해 보십시오. 아, 근처에 흰 모자가 하나 떨어져 있던데 제 것은 아닙니다."
+   ],
+   "en": {
+    "n": "Navy ROTC cadet",
+    "role": "A cadet who keeps a neatly pressed uniform",
+    "lines": [
+     "Good day. Navy ROTC cadet. Are you looking for something?",
+     "The school has hosted the Navy ROTC since 1999. A Naval Officer Program was added in 2016.",
+     "I heard that when it opened in 1950 there were only fifteen navigation students. Hard to believe now.",
+     "If you're curious about the school's past, start from the main gate. Oh, there's a white cap lying nearby. Not mine."
+    ]
+   }
+  },
+  {
+   "id": "dolphinsuit",
+   "icon": "🐬",
+   "n": "돌고래 탈 응원단",
+   "role": "축제 날 돌고래 인형 탈을 쓰는 응원단원",
+   "at": {
+    "near": "^학생회관$"
+   },
+   "find": "dolphin",
+   "lines": [
+    "(꾸벅) 탈 안이 좀 덥네요. 그래도 돌고래니까 물 만난 듯 버텨 봅니다.",
+    "11월에 해성대동제가 열리면 운동장에서 바닷바람 맞으며 공연을 봐요. 가을 끝자락이라 손이 시려요.",
+    "아까 제 배지 하나가 굴러갔어요. 이 근처일 텐데, 찾으면 그냥 가지세요."
+   ],
+   "en": {
+    "n": "Dolphin mascot cheerleader",
+    "role": "A cheer squad member who wears the dolphin suit on festival days",
+    "lines": [
+     "(bows) It's a bit hot in here. But I'm a dolphin, so I'll keep swimming.",
+     "When Haeseong Daedongje opens in November, we watch shows on the field in the sea breeze. Late autumn, so hands get cold.",
+     "One of my badges rolled off a minute ago. It's around here somewhere. Keep it if you find it."
+    ]
+   }
+  },
+  {
+   "id": "haesafresh",
+   "icon": "🧭",
+   "n": "해사과학관 새내기",
+   "role": "항해 수업 첫 학기를 보내는 새내기",
+   "at": {
+    "near": "^해사과학관$"
+   },
+   "find": "compass",
+   "lines": [
+    "저 이번 학기에 항해 수업 처음 들어요. 아직 바다보다 시간표가 더 어려워요.",
+    "학교가 해사대학이랑 해양공과대학 두 날개래요. 저는 해사 쪽이에요.",
+    "선배들은 쉬는 시간에도 날씨랑 물때 얘기만 해요. 저도 곧 그렇게 되겠죠?",
+    "이 건물 책상 서랍에서 나침반이 나왔대요. 바늘이 다음 수업 쪽을 가리킨다던데, 진짜일까요?"
+   ],
+   "en": {
+    "n": "Maritime Science freshman",
+    "role": "A freshman in the first term of navigation classes",
+    "lines": [
+     "I'm taking navigation for the first time this term. So far the timetable is harder than the sea.",
+     "They say the school has two wings, maritime and ocean engineering. I'm on the maritime side.",
+     "Upperclassmen talk only about weather and tides, even on breaks. I'll be like that soon, right?",
+     "Someone found a compass in a desk drawer here. The needle supposedly points to your next class. True?"
+    ]
+   }
+  }
  ]
 }
