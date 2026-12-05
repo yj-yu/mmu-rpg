@@ -28,7 +28,7 @@
     K.waterIslandAt = () => null; K.accessibleWaterIslands = new Set(); K.waterBodies = [];
     if (sea) {
       const [X0, Z0, X1, Z1] = D.bounds, n = D.hm.n, v = D.hm.v, cw = (X1 - X0) / (n - 1), ch = (Z1 - Z0) / (n - 1);
-      const deep = (sea.floor ?? -4) + .05;
+      const deep = (sea.y ?? -0.6) - .4; // 물 판정(K.waterAt)과 같은 높이. 해안 다듬기로 바닷가 칸은 해저보다 얕다
       for (let r = 0; r < n; r++) {
         let c = 0;
         while (c < n) {
