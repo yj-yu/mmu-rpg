@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'campus-avatar.js'
+      - 'campus-traffic.js'
       - 'tests/avatar-browser.js'
       - '.github/workflows/mmu-avatar-qa.yml'
 permissions:
