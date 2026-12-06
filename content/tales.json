@@ -291,6 +291,80 @@
     "n": "Blueprint for a Quiet Ship",
     "intro": "A fictional future ocean mobility exhibition has a troublesome model ship. Walk around campus, gather three observation cards and write an evidence-based display. No real vessels or equipment are operated."
    }
+  },
+  {
+   "id": "seatraffic",
+   "icon": "🛰️",
+   "n": "바다 위 교통정리",
+   "intro": "학교 앞 바다에는 신호등이 없다. 그래도 배들은 부딪히지 않고 다리 밑을 지나고 항구를 드나든다. 누가 바다의 길을 정리하는지 따라가 보자.",
+   "xp": 70,
+   "steps": [
+    {
+     "at": {
+      "poi": "^목포대교입구$"
+     },
+     "n": "학 두 마리",
+     "t": "2012년 6월 29일 북항에서 고하도를 거쳐 신항까지 잇는 목포대교가 열렸다. 길이 4.129km, 167m 주탑 두 개에 줄을 건 다리다. 목포 시의 새인 학 두 마리가 바다로 날아가는 모습을 본떴다고 한다.",
+     "en": {
+      "n": "Two cranes",
+      "t": "On June 29, 2012, Mokpo Bridge opened, linking the North Port to the New Port by way of Gohado Island. It's 4.129 km long, hung from two 167 m towers, and is said to depict two cranes, Mokpo's city bird, flying out to sea."
+     }
+    },
+    {
+     "at": {
+      "area": "^목포해상교통관제센터$"
+     },
+     "n": "바다의 관제탑",
+     "t": "하늘에 관제탑이 있듯 바다에도 해상교통관제(VTS)가 있다. 관제사는 레이더로 배의 움직임을 보고 무선으로 위험을 미리 알려 준다. 2023년 9월에는 항구에서 먼 연안까지 넓게 보는 광역 관제가 군산과 목포에서 전국 처음으로 정식 문을 열었다.",
+     "en": {
+      "n": "Control tower of the sea",
+      "t": "Just as the sky has control towers, the sea has Vessel Traffic Services. Controllers watch ships on radar and warn them of danger by radio. In September 2023, Korea's first wide-area VTS, watching from the ports out to the coastal sea, officially opened for the Gunsan and Mokpo region."
+     }
+    },
+    {
+     "at": {
+      "area": "^대운동장$"
+     },
+     "n": "운동장 몇 개 넓이?",
+     "t": "그때 새로 생긴 관제 구역은 군산 연안 4,292㎢와 신안 3,421㎢로 합쳐 7,713㎢다. 서울 넓이의 열두 배가 넘는다. 이 운동장으로 세면 끝이 안 나니 섬 사이 바닷길을 떠올려 보자.",
+     "en": {
+      "n": "How many fields wide?",
+      "t": "The new control zones were Gunsan Coastal at 4,292 km² and Sinan at 3,421 km², 7,713 km² in all, more than twelve times the area of Seoul. Counting in sports fields would never end, so picture the sea lanes between the islands instead."
+     }
+    },
+    {
+     "at": {
+      "near": "^해사과학관$"
+     },
+     "n": "무전기 너머",
+     "t": "배를 모는 항해사는 관제사와 무선으로 이야기를 주고받는다. 언젠가 이 학교 졸업생이 배 위에서 이 바다의 관제 목소리를 듣게 될 것이다. 신호등 없는 바다의 질서는 서로 말을 거는 데서 시작한다.",
+     "en": {
+      "n": "Over the radio",
+      "t": "The officers who steer ships talk with controllers over the radio. Someday graduates of this school will hear these controllers' voices from the bridge of a ship. Order on a sea with no traffic lights starts with talking to each other."
+     }
+    }
+   ],
+   "quiz": {
+    "q": "목포대교의 주탑과 줄은 무엇이 나는 모습을 본떴을까요?",
+    "o": [
+     "학 두 마리",
+     "갈매기 떼",
+     "기러기 한 줄"
+    ],
+    "a": 0,
+    "en": {
+     "q": "Mokpo Bridge's towers and cables are said to depict what in flight?",
+     "o": [
+      "Two cranes",
+      "A flock of gulls",
+      "A line of wild geese"
+     ]
+    }
+   },
+   "en": {
+    "n": "Traffic Control on the Sea",
+    "intro": "There are no traffic lights on the sea in front of campus, yet ships pass under bridges and in and out of port without colliding. Follow along to see who keeps the sea lanes in order."
+   }
   }
  ],
  "finds": [
