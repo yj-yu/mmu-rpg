@@ -44,3 +44,6 @@
 
 ## 캠퍼스 랜드마크
 - `campus-landmarks.js` + `SCHOOL.landmarks`: 정문, 시계탑, 석탑, 조형물 등 대표 랜드마크를 실제 OSM 자리에. 자세한 것은 `docs/LANDMARKS.md`.
+
+## 2026-12-10 RIG-005 자산 버전 전달 후보
+- 기준 b6442404f039442ce59762eeb06665825776277f, 원본 3a9fd1029d384810f0eca6da7b173b1a3022b93d의 실제 URL 변경만 선택 이식. 원본 CI [48344843416](https://github.com/yj-yu/univ-rpg-template/actions/runs/48344843416) 캐릭터/승차 및 자산 URL 128개 검사 success. 학교별 코드/지도/교통/저장/멀티/GLB 및 기존 fallback 유지. 변경 JS 2개 V8 구문 통과. 기존 브라우저 회귀에 Pages처럼 local HTML의 script v를 붙인 초기 manifest/GLB 실제 요청과 부착/기존 figure 숨김을 확인하는 단언 추가, 기존 검사 그대로. 실제 브라우저/Pages 새 결과 및 사용자 기기 원인 미확인; route는 HTTP 캐시 동작 자체를 검증하지 않는다. 테스트 우회 및 force push 없음.
