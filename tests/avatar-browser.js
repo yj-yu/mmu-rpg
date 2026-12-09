@@ -209,7 +209,7 @@ async function checkInitialAssetRecovery({browser,base,out}){
    await failed();await fallback();
    await page.evaluate(()=>{__g.closeCard?.();for(const d of document.querySelectorAll("dialog[open]"))d.close();document.activeElement?.blur();});
    assert.equal(manifests,1);
-   await page.screenshot({path:out+"/avatar-"+name+"-fallback.png"});
+   await page.screenshot({path:out+"/avatar-"+name+"-fallback.png",timeout:90000});
    if(!mobile){
     blockManifest=false;await retry();await failed();await fallback();
     assert(failedHeads>0,"actual GLB failure was injected");
@@ -231,7 +231,8 @@ async function checkInitialAssetRecovery({browser,base,out}){
    assert(await page.evaluate(()=>__g.avatar.skinCount>=4&&__g.avatar.model?.parent?.parent===__g.player.mesh&&!__g.player.mesh.userData.figure.visible),"recovered skeleton must attach and hide classic figure");
    if(!mobile)assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("etaverse.avatar.v1"))),saved,"retry must not rewrite saved appearance");
    assert.deepEqual(errors,[]);
-   await page.screenshot({path:out+"/avatar-"+name+"-recovered.png"});
+   console.log(name,"initial avatar recovery assertions passed; capture pending",JSON.stringify({manifests,failedHeads}));
+   await page.screenshot({path:out+"/avatar-"+name+"-recovered.png",timeout:90000});
    console.log(name,"initial avatar recovery PASS",JSON.stringify({manifests,failedHeads}));
   }catch(e){await page.screenshot({path:out+"/avatar-"+name+"-recovery-failure.png"}).catch(()=>{});throw e;}finally{await page.close();}
  }

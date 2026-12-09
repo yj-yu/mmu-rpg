@@ -18,7 +18,14 @@ module.exports=async({browser,base,out})=>{
     await page.evaluate(()=>window.__g.closeCard());
    }
    await page.waitForTimeout(800);
-   await page.waitForFunction(()=>document.getElementById("card").hidden&&!document.querySelector("dialog[open]"),null,{timeout:5000});
+   // Preserve the requirement that all onboarding UI is closed before input.
+   // A slow software-rendered runner may still be settling its initial UI.
+   try{
+    await page.waitForFunction(()=>document.getElementById("card").hidden&&!document.querySelector("dialog[open]"),null,{timeout:30000});
+   }catch(e){
+    console.error("starter onboarding blocked",mobile?"mobile":"desktop",JSON.stringify(await page.evaluate(()=>({cardHidden:document.getElementById("card")?.hidden,cardTitle:document.querySelector("#card h2")?.textContent,dialogs:[...document.querySelectorAll("dialog[open]")].map(d=>({id:d.id,title:d.querySelector("h2")?.textContent})),avatar:window.__g?.avatar?.status,role:window.__g?.role?.state?.role}))));
+    throw e;
+   }
    if(mobile)await page.locator("#b-act").waitFor({state:"visible",timeout:5000});
    const info=await page.evaluate(()=>{
     const K=window.__g,V=K.vehicles,P=K.player,v=V.starter,st=window.SCHOOL.start;
