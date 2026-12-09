@@ -47,3 +47,7 @@
 
 ## 2026-12-10 RIG-005 자산 버전 전달 후보
 - 기준 b6442404f039442ce59762eeb06665825776277f, 원본 3a9fd1029d384810f0eca6da7b173b1a3022b93d의 실제 URL 변경만 선택 이식. 원본 CI [48344843416](https://github.com/yj-yu/univ-rpg-template/actions/runs/48344843416) 캐릭터/승차 및 자산 URL 128개 검사 success. 학교별 코드/지도/교통/저장/멀티/GLB 및 기존 fallback 유지. 변경 JS 2개 V8 구문 통과. 기존 브라우저 회귀에 Pages처럼 local HTML의 script v를 붙인 초기 manifest/GLB 실제 요청과 부착/기존 figure 숨김을 확인하는 단언 추가, 기존 검사 그대로. 실제 브라우저/Pages 새 결과 및 사용자 기기 원인 미확인; route는 HTTP 캐시 동작 자체를 검증하지 않는다. 테스트 우회 및 force push 없음.
+
+
+## 2026-12-10 RIG-005 초기 로딩 복구 표본
+- 공용 원본 688399630ed1c86bbff44a6fe17f8ff61e30001e CI 48370776378 success의 초기 복구 gate와 loader만 선택 이식. 기존 MMU 첫 방문/이동/좌석/네트워크 및 학교 데이터 보존. 실제 함수 격리 모의 검사 44개 및 JS 2개 구문 통과, 기존 코드 실패 확인. 기존 브라우저 검사는 유지하고 실제 HTTP 503 manifest/GLB, 수동 중복 차단, 저장 외형 복구 및 모바일 영구 실패 대체 의상 선택을 새 테스트에 추가. 새 브라우저 및 Pages는 검증 대기, 로컬 DNS 제한으로 직접 실행 불가. 실패 시 추가 확산 금지, 테스트 우회/force push 없음.
