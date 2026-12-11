@@ -8,28 +8,28 @@ module.exports=async({browser,base,out})=>{
   try{
    await page.goto(base+"index.html?gfx=low&server=off&weather=off");
    await page.waitForFunction(()=>window.__g?.vehicles?.starter&&window.__g?.player&&window.__g?.role&&!document.getElementById("hud").hidden,null,{timeout:120000});
-   // Run 47382079557: an open role/help card intercepted desktop E and hid
-   // mobile #b-act (gwanak-theme.css). Complete onboarding like mobiletest.js
-   // before freezing frame hooks. Do not dismiss cards during the actual ride.
+   // The fresh role starts inside the gate objective (roles.json).
+   // Software rendering can delay its automatic arrival beyond fixed sleeps.
+   // Wait for that actual story card, then acknowledge it through its UI.
    await page.evaluate(()=>window.__g.role.setRole("fresh"));
-   await page.waitForFunction(()=>window.__g.role.state.role==="fresh");
-   for(let i=0;i<4;i++){
-    await page.waitForTimeout(700);
-    await page.evaluate(()=>window.__g.closeCard());
-   }
-   await page.waitForTimeout(800);
-   // Preserve the requirement that all onboarding UI is closed before input.
-   // A slow software-rendered runner may still be settling its initial UI.
    try{
-    await page.waitForFunction(()=>document.getElementById("card").hidden&&!document.querySelector("dialog[open]"),null,{timeout:30000});
+    await page.waitForFunction(()=>{
+     const K=window.__g,card=document.getElementById("card");
+     return K?.entered&&K.role.state.role==="fresh"&&K.role.state.step===1&&
+      !card.hidden&&/^(정문에서 출발하기|Start at the Main Gate)$/.test(card.querySelector("h2")?.textContent||"");
+    },null,{timeout:60000});
+    const continueButton=page.locator("#card #c-close");
+    if(mobile)await continueButton.tap({timeout:10000});else await continueButton.click({timeout:10000});
+    await page.waitForFunction(()=>window.__g.role.state.step===1&&document.getElementById("card").hidden&&!document.querySelector("dialog[open]"),null,{timeout:30000});
    }catch(e){
-    console.error("starter onboarding blocked",mobile?"mobile":"desktop",JSON.stringify(await page.evaluate(()=>({cardHidden:document.getElementById("card")?.hidden,cardTitle:document.querySelector("#card h2")?.textContent,dialogs:[...document.querySelectorAll("dialog[open]")].map(d=>({id:d.id,title:d.querySelector("h2")?.textContent})),avatar:window.__g?.avatar?.status,role:window.__g?.role?.state?.role}))));
+    console.error("starter onboarding blocked",mobile?"mobile":"desktop",JSON.stringify(await page.evaluate(()=>({cardHidden:document.getElementById("card")?.hidden,cardTitle:document.querySelector("#card h2")?.textContent,dialogs:[...document.querySelectorAll("dialog[open]")].map(d=>({id:d.id,title:d.querySelector("h2")?.textContent})),avatar:window.__g?.avatar?.status,role:window.__g?.role?.state?.role,step:window.__g?.role?.state?.step,entered:window.__g?.entered}))));
     throw e;
    }
    if(mobile)await page.locator("#b-act").waitFor({state:"visible",timeout:5000});
    const info=await page.evaluate(()=>{
     const K=window.__g,V=K.vehicles,P=K.player,v=V.starter,st=window.SCHOOL.start;
-    K.closeCard?.();for(const d of document.querySelectorAll("dialog[open]"))d.close();document.activeElement?.blur();
+    if(!document.getElementById("card").hidden||document.querySelector("dialog[open]"))throw Error("Unexpected modal before boarding");
+    document.activeElement?.blur();
     window.starterActs=0;window.starterKeys=0;window.starterTaps=0;K.on("act",()=>window.starterActs++);window.addEventListener("keydown",e=>{if(e.code==="KeyE")window.starterKeys++;},true);
     document.getElementById("b-act").addEventListener("click",()=>window.starterTaps++,true);
     window.starterSnapshot=()=>{const V=K.vehicles;return{active:V.active===v,phase:V.transition?.phase,speed:v.speed,impact:!!v.impact,exit:V.exitStatus,keys:window.starterKeys,taps:window.starterTaps,acts:window.starterActs,cardHidden:document.getElementById("card").hidden,cardTitle:document.getElementById("card").hidden?null:document.querySelector("#card h2")?.textContent,dialogs:[...document.querySelectorAll("dialog[open]")].map(d=>d.id),focus:document.activeElement?.tagName,focusId:document.activeElement?.id,jumping:P.jumping,down:K.combat.down,recovering:K.combat.recovering,prompt:V.prompt(),shuttle:K.shuttleJob.prompt(),blocked:P.blocked(P.pos.x,P.pos.z),occupied:V.occupiedAt(P.pos.x,P.pos.z),toast:document.getElementById("toasts")?.textContent};};

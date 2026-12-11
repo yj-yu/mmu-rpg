@@ -8,6 +8,7 @@ on:
       - 'campus-tales.js'
       - 'campus-traffic.js'
       - 'tests/avatar-browser.js'
+      - 'tests/starter-entry.js'
       - 'tests/avatar-seat.cjs'
       - '.github/workflows/mmu-avatar-qa.yml'
 permissions:
