@@ -882,7 +882,9 @@
   // and ignore a queued close event while the next session is already open.
   function finishWardrobe(){
    if(dialog.open||!camBefore)return null;
-   stageClose();P.clearInput?.();
+   // Opening already clears controls and the modal blocks gameplay input.
+   // Native close is deferred: do not erase new input delivered after dialog.close().
+   stageClose();
    const restored=dialog.returnValue!=="ok"?before:null;
    P.cam.yaw=camBefore.yaw;P.cam.dist=camBefore.dist;camBefore=null;
    if(dialog.returnValue!=="ok"){if(restored)apply(restored);if(styleBefore)for(const sl of SSL)setStyle(sl,styleBefore[sl]||"");}

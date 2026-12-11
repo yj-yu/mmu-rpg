@@ -279,6 +279,27 @@ async function checkInitialAssetRecovery({browser,base,out}){
  }
 }
 
+function checkDeferredWardrobeClose(source){
+ const a=source.indexOf("  function finishWardrobe(){"),b=source.indexOf('  dialog.addEventListener("close",finishWardrobe);',a);
+ assert(a>=0&&b>a,"wardrobe close handler missing");
+ const run=new Function("assert",`return function(mode,open){
+  let held=true,clears=0,closed=0,applied=null,styles=0;
+  const old={head:"old"},P={cam:{yaw:9,dist:9},clearInput(){held=false;clears++;}};
+  let camBefore={yaw:1,dist:5},before=old,styleBefore={hat:"old"};
+  const dialog={open,returnValue:mode},SSL=["hat"],stageClose=()=>closed++,apply=x=>applied=x,setStyle=()=>styles++;
+  `+source.slice(a,b)+`
+  const result=finishWardrobe();
+  assert.equal(held,true,"deferred wardrobe close erased newly delivered movement");
+  assert.equal(clears,0);
+  if(open){assert.equal(closed,0);assert.equal(P.cam.yaw,9);return;}
+  assert.equal(closed,1);assert.equal(P.cam.yaw,1);assert.equal(P.cam.dist,5);
+  assert.equal(applied,mode==="ok"?null:old);assert.equal(styles,mode==="ok"?0:1);
+  assert.equal(result,mode==="ok"?null:old);
+  assert.equal(finishWardrobe(),null);assert.equal(closed,1);assert.equal(held,true);
+ }`)(assert);
+ for(const mode of ["ok","cancel"])for(const open of [true,false])run(mode,open);
+}
+
 function checkSeasonalCamera(source){
  const start=source.indexOf("    function occlusion("),end=source.indexOf("    const footBlocked",start);
  assert(start>=0&&end>start,"camera occlusion function missing");
@@ -300,6 +321,7 @@ function checkSeasonalCamera(source){
 }
 
 module.exports=async({browser,base,out})=>{
+ checkDeferredWardrobeClose(avatarSource);
  checkSeasonalCamera(require("node:fs").readFileSync(require("node:path").join(__dirname,"../player.js"),"utf8"));
  checkActivePlayPriority(avatarSource,require("node:fs").readFileSync(require("node:path").join(__dirname,"../player.js"),"utf8"));
  await checkInitialAssetRecovery({browser,base,out});
@@ -371,6 +393,11 @@ module.exports=async({browser,base,out})=>{
     try{await page.waitForFunction(()=>["Walk","Run"].includes(__g.avatar.clip),null,{timeout:30000});assert(await page.evaluate(()=>__g.player.hasControlInput),"touch joystick counts as control");await page.screenshot({path:out+"/avatar-"+name+"-move.png"});}
     finally{await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();}
    }else{
+    await page.evaluate(()=>{
+     const trace=window.__qaMoveEvents=[];
+     const record=e=>{if(trace.length<60)trace.push({event:e.type,code:e.code||null,target:e.target?.id||e.target?.tagName||null,hidden:document.hidden,dialog:document.querySelector("dialog[open]")?.id||null,control:__g.player.hasControlInput});};
+     for(const n of ["keydown","keyup","blur","visibilitychange","close"])window.addEventListener(n,record,true);
+    });
     async function waitLocomotion(clip){
      try{await page.waitForFunction(expected=>__g.avatar.clip===expected,clip,{timeout:30000});}
      catch(error){
@@ -380,7 +407,7 @@ module.exports=async({browser,base,out})=>{
         position:P.pos.toArray(),camera:K.camera.position.toArray(),yaw:P.cam.yaw,forwardBlocked:P.blocked(x,z),
         forwardOccupied:K.vehicles.occupiedAt(x,z),driving:!!K.vehicles.active,transition:!!K.vehicles.transition,boat:!!K.boat?.active,
         down:!!K.combat.down,recovering:!!K.combat.recovering,cardHidden:document.getElementById("card").hidden,
-        dialogs:[...document.querySelectorAll("dialog[open]")].map(d=>d.id),focus:document.activeElement?.tagName,xmas:K.xmas?.at};
+        dialogs:[...document.querySelectorAll("dialog[open]")].map(d=>d.id),focus:document.activeElement?.tagName,xmas:K.xmas?.at,events:window.__qaMoveEvents};
       }).catch(e=>({diagnosticError:String(e)})));
       throw error;
      }
