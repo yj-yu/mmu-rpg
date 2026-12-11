@@ -181,6 +181,47 @@ async function checkPooledShadows(source){
  return checks;
 }
 
+
+function checkActivePlayPriority(source,playerSource){
+ const getStart=playerSource.indexOf('Object.defineProperty(P, "hasControlInput"'),getEnd=playerSource.indexOf('    addEventListener("blur", clearInput);',getStart);
+ const introStart=source.indexOf("function firstRunTick(dt){"),introEnd=source.indexOf("  // Like KAIST",introStart);
+ const clipStart=source.indexOf("const playerClip="),clipEnd=source.indexOf("  /* 멀티:",clipStart);
+ assert(getStart>=0&&getEnd>getStart&&introStart>=0&&introEnd>introStart&&clipStart>=0&&clipEnd>clipStart,"active-play guards must exist");
+ const makeInput=new Function("P","keys","state","let {sid,drag,tp}=state;"+playerSource.slice(getStart,getEnd)+";return P.hasControlInput;");
+ assert.equal(makeInput({}, {}, {sid:null,drag:null,tp:new Map()}),false);
+ for(const code of ["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowLeft","ArrowDown","ArrowRight"])assert.equal(makeInput({}, {[code]:true},{sid:null,drag:null,tp:new Map()}),true);
+ for(const state of [{sid:0,drag:null,tp:new Map()},{sid:null,drag:{},tp:new Map()},{sid:null,drag:null,tp:new Map([[1,{}]])}])assert.equal(makeInput({}, {},state),true);
+ const make=new Function("P","K","document",`
+ let status="ready",camBefore=null,waited=0,wavePending=1.6,opened=0;
+ const open=()=>opened++;
+ `+source.slice(introStart,introEnd)+source.slice(clipStart,clipEnd)+`
+ return {tick:firstRunTick,clip:playerFrameClip,opened:()=>opened,wave:()=>wavePending};
+ `);
+ const cases=[
+  [{hasControlInput:true},{}],[{speed:2},{}],[{jumping:true},{}],
+  [{},{vehicles:{active:{}}}],[{},{vehicles:{transition:{}}}],[{},{boat:{active:true}}],
+  [{},{waterbirds:{possessed:true}}],[{},{gooseCinema:{active:true}}],
+  [{},{combat:{down:true}}],[{},{combat:{recovering:true}}],[{},{combat:{reacting:true}}]
+ ];
+ const doc={getElementById(id){return id==="loading"?null:{hidden:id==="card"};},querySelector(){return null;}};
+ for(const [pv,kv] of cases){
+  const P={speed:0},K={},h=make(P,K,doc);
+  h.tick(.7);Object.assign(P,pv);Object.assign(K,kv);
+  for(let i=0;i<12;i++)h.tick(.1);
+  assert.equal(h.opened(),0,"active mode must not open wardrobe");
+  Object.assign(P,{speed:0,hasControlInput:false,jumping:false});for(const k of Object.keys(K))delete K[k];
+  h.tick(.7);assert.equal(h.opened(),0,"idle delay must restart after activity");h.tick(.2);assert.equal(h.opened(),1);
+ }
+ for(const [pv,kv,name] of [
+  [{speed:3},{},"walk"],[{speed:8,run:true},{},"run"],[{jumping:true},{},"run"],
+  [{hasControlInput:true},{},"idle"],[{},{vehicles:{active:{}}},"idle"],
+  [{},{vehicles:{transition:{}}},"interact"],[{},{boat:{active:true}},"idle"],
+  [{},{waterbirds:{possessed:true}},"idle"],[{},{gooseCinema:{active:true}},"idle"],
+  [{},{combat:{down:true}},"death"],[{},{combat:{recovering:true}},"idle"],[{},{combat:{reacting:true}},"interact"]
+ ]){const h=make({speed:0,...pv},kv,doc);assert.equal(h.clip(.1,true),name);assert.equal(h.wave(),0);}
+ const idle=make({speed:0},{},doc);assert.equal(idle.clip(.1,true),"wave");assert.equal(idle.clip(.1,false),"idle");assert.equal(idle.wave(),0);
+}
+
 async function checkInitialAssetRecovery({browser,base,out}){
  for(const mobile of [false,true]){
   const name=mobile?"mobile":"desktop",page=await browser.newPage(mobile?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:800}});
@@ -239,6 +280,7 @@ async function checkInitialAssetRecovery({browser,base,out}){
 }
 
 module.exports=async({browser,base,out})=>{
+ checkActivePlayPriority(avatarSource,require("node:fs").readFileSync(require("node:path").join(__dirname,"../player.js"),"utf8"));
  await checkInitialAssetRecovery({browser,base,out});
  await require('./avatar-seat.cjs')(avatarSource);
  await checkPeerRigLifecycle(avatarSource,require("node:fs").readFileSync(require("node:path").join(__dirname,"../net.js"),"utf8"));
@@ -259,9 +301,38 @@ module.exports=async({browser,base,out})=>{
    assert(html.includes(tag),"avatar script tag missing from served HTML");
    await route.fulfill({response,body:html.replace(tag,'<script src="campus-avatar.js?v='+stamp+'"></script>')});
   });
+  let releaseManifest=()=>{};
+  if(!mobile){
+   const gate=new Promise(resolve=>{releaseManifest=resolve;});
+   await page.route(u=>u.origin===site.origin&&u.pathname===site.pathname+"avatar-assets/manifest.json",async route=>{await gate;await route.continue();});
+  }
   try{
    await page.addInitScript(()=>{localStorage.setItem("kaist.worldLetter.v1","1");if(!sessionStorage.getItem("avq")){sessionStorage.setItem("avq","1");localStorage.removeItem("etaverse.avatar.v1");}});
-   await page.goto(base+"?gfx=low&server=off&weather=off", {waitUntil:"commit"});
+   await page.goto(base+"?gfx=low&server=off&weather=off"+(mobile?"":"&avatarintro=1"), {waitUntil:"commit"});
+   if(!mobile){
+    await page.waitForFunction(()=>window.__g?.player?.hasControlInput===false&&!document.getElementById("loading")&&!document.getElementById("hud").hidden,null,{timeout:150000});
+    await page.evaluate(()=>{__g.closeCard?.();for(const d of document.querySelectorAll("dialog[open]"))d.close();document.activeElement?.blur();});
+    // Opposite real keys cancel displacement but still represent held player input.
+    await page.keyboard.down("w");await page.keyboard.down("s");
+    try{
+     assert(await page.evaluate(()=>__g.player.hasControlInput),"held keys must count even without displacement");
+     releaseManifest();
+     await page.waitForFunction(()=>__g.avatar.status==="ready",null,{timeout:150000});
+     const held=await page.evaluate(()=>new Promise(resolve=>{
+      let elapsed=0,last=performance.now(),interrupted=false;
+      const frame=now=>{elapsed+=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
+       interrupted ||= document.getElementById("avatar-wardrobe").open||!__g.player.hasControlInput;
+       if(elapsed>=1.1)resolve(!interrupted);else requestAnimationFrame(frame);};requestAnimationFrame(frame);
+     }));
+     assert(held,"first-visit wardrobe must not interrupt held controls");
+    }finally{await page.keyboard.up("s");await page.keyboard.up("w");}
+    await page.locator("#avatar-wardrobe").waitFor({state:"visible",timeout:90000});
+    assert.equal(await page.evaluate(()=>localStorage.getItem("etaverse.avatar.intro")),"1");
+    await page.screenshot({path:out+"/avatar-intro-idle.png"});
+    await page.locator("#avatar-wardrobe").getByRole("button",{name:"취소",exact:true}).click();
+    await page.waitForFunction(()=>!document.getElementById("avatar-wardrobe").open&&__g.avatar.status==="ready");
+    console.log("desktop active first-visit wardrobe guard PASS");
+   }
    await page.waitForFunction(()=>window.__g?.avatar?.status==="ready"&&!document.getElementById("hud").hidden,null,{timeout:150000});
    const info=await page.evaluate(()=>{const k=__g,a=k.avatar,p=k.player;return {skinCount:a.skinCount,clip:a.clip,hidden:!p.mesh.userData.figure.visible,attached:a.model.parent.parent===p.mesh,profile:a.profile};});
    assert(info.skinCount>=4&&info.clip==="Idle"&&info.hidden&&info.attached,JSON.stringify(info));
@@ -276,7 +347,7 @@ module.exports=async({browser,base,out})=>{
     const b=await page.locator("#stick").boundingBox();assert(b,"mobile joystick");
     const cdp=await page.context().newCDPSession(page);
     await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height*.17),id:1}]});
-    try{await page.waitForFunction(()=>["Walk","Run"].includes(__g.avatar.clip),null,{timeout:30000});await page.screenshot({path:out+"/avatar-"+name+"-move.png"});}
+    try{await page.waitForFunction(()=>["Walk","Run"].includes(__g.avatar.clip),null,{timeout:30000});assert(await page.evaluate(()=>__g.player.hasControlInput),"touch joystick counts as control");await page.screenshot({path:out+"/avatar-"+name+"-move.png"});}
     finally{await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();}
    }else{
     await page.keyboard.down("w");try{await page.waitForFunction(()=>__g.avatar.clip==="Walk",null,{timeout:30000});await page.screenshot({path:out+"/avatar-walk.png"});await page.keyboard.down("Shift");try{await page.waitForFunction(()=>__g.avatar.clip==="Run",null,{timeout:30000});await page.screenshot({path:out+"/avatar-run.png"});}finally{await page.keyboard.up("Shift");}}finally{await page.keyboard.up("w");}
@@ -443,6 +514,6 @@ module.exports=async({browser,base,out})=>{
     assert.equal(recovered.feet,saved.feet);
     assert.equal(recovered.colors.top,saved.colors.top);
    }
-  }catch(e){await page.screenshot({path:out+"/avatar-"+name+"-failure.png"}).catch(()=>{});throw e;}finally{await page.close();}
+  }catch(e){await page.screenshot({path:out+"/avatar-"+name+"-failure.png"}).catch(()=>{});throw e;}finally{releaseManifest();await page.close();}
  }
 };
