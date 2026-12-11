@@ -279,7 +279,28 @@ async function checkInitialAssetRecovery({browser,base,out}){
  }
 }
 
+function checkSeasonalCamera(source){
+ const start=source.indexOf("    function occlusion("),end=source.indexOf("    const footBlocked",start);
+ assert(start>=0&&end>start,"camera occlusion function missing");
+ const mesh={isMesh:true},landmark={},model={},vec=()=>({set(){return this;},normalize(){return this;}});
+ let lookups=0,calls=[],hit=6;
+ const K={scene:{getObjectByName(name){assert.equal(name,"xmas-tree");lookups++;return {children:[mesh,{isMesh:false}]};}}};
+ const ray={set(){},intersectObjects(objs){calls.push(objs.slice());return objs.includes(mesh)?[{distance:hit}]:[];}};
+ const run=new Function("K","occRay","occO","occV","let treeGrid=null,xmasTree=null;"+source.slice(start,end)+";return occlusion;")(K,ray,vec(),vec());
+ const camera=()=>run(0,1.5,0,0,.3,14);
+ assert.equal(camera(),Infinity);assert.equal(lookups,0);
+ K.xmas={on:false,at:[0,7]};assert.equal(camera(),Infinity);assert.equal(lookups,0);
+ K.xmas={on:true,at:[0,100]};assert.equal(camera(),Infinity);assert.equal(lookups,0);
+ K.xmas.at=[0,7];assert.equal(camera(),5);assert.equal(lookups,1);assert.equal(calls.length,3);
+ assert.equal(camera(),5);assert.equal(lookups,1);assert.equal(calls.length,6);
+ K.campusLandmarks={list:[{x:0,z:4,r:1,model}],mesh:landmark};assert.equal(camera(),5);
+ assert.deepEqual(calls.at(-1),[landmark,model,mesh]);
+ hit=1;assert.equal(camera(),1.8);
+ K.xmas.on=false;assert.equal(camera(),Infinity);assert.deepEqual(calls.at(-1),[landmark,model]);
+}
+
 module.exports=async({browser,base,out})=>{
+ checkSeasonalCamera(require("node:fs").readFileSync(require("node:path").join(__dirname,"../player.js"),"utf8"));
  checkActivePlayPriority(avatarSource,require("node:fs").readFileSync(require("node:path").join(__dirname,"../player.js"),"utf8"));
  await checkInitialAssetRecovery({browser,base,out});
  await require('./avatar-seat.cjs')(avatarSource);
@@ -350,7 +371,21 @@ module.exports=async({browser,base,out})=>{
     try{await page.waitForFunction(()=>["Walk","Run"].includes(__g.avatar.clip),null,{timeout:30000});assert(await page.evaluate(()=>__g.player.hasControlInput),"touch joystick counts as control");await page.screenshot({path:out+"/avatar-"+name+"-move.png"});}
     finally{await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();}
    }else{
-    await page.keyboard.down("w");try{await page.waitForFunction(()=>__g.avatar.clip==="Walk",null,{timeout:30000});await page.screenshot({path:out+"/avatar-walk.png"});await page.keyboard.down("Shift");try{await page.waitForFunction(()=>__g.avatar.clip==="Run",null,{timeout:30000});await page.screenshot({path:out+"/avatar-run.png"});}finally{await page.keyboard.up("Shift");}}finally{await page.keyboard.up("w");}
+    async function waitLocomotion(clip){
+     try{await page.waitForFunction(expected=>__g.avatar.clip===expected,clip,{timeout:30000});}
+     catch(error){
+      console.error("locomotion timeout",clip,await page.evaluate(()=>{
+       const K=__g,P=K.player,dx=-Math.sin(P.cam.yaw),dz=-Math.cos(P.cam.yaw),x=P.pos.x+dx*.4,z=P.pos.z+dz*.4;
+       return {clip:K.avatar.clip,status:K.avatar.status,control:P.hasControlInput,speed:P.speed,run:P.run,jumping:P.jumping,
+        position:P.pos.toArray(),camera:K.camera.position.toArray(),yaw:P.cam.yaw,forwardBlocked:P.blocked(x,z),
+        forwardOccupied:K.vehicles.occupiedAt(x,z),driving:!!K.vehicles.active,transition:!!K.vehicles.transition,boat:!!K.boat?.active,
+        down:!!K.combat.down,recovering:!!K.combat.recovering,cardHidden:document.getElementById("card").hidden,
+        dialogs:[...document.querySelectorAll("dialog[open]")].map(d=>d.id),focus:document.activeElement?.tagName,xmas:K.xmas?.at};
+      }).catch(e=>({diagnosticError:String(e)})));
+      throw error;
+     }
+    }
+    await page.keyboard.down("w");try{await waitLocomotion("Walk");await page.screenshot({path:out+"/avatar-walk.png"});await page.keyboard.down("Shift");try{await waitLocomotion("Run");await page.screenshot({path:out+"/avatar-run.png"});}finally{await page.keyboard.up("Shift");}}finally{await page.keyboard.up("w");}
    }
    await page.evaluate(()=>{__g.player.clearInput();__g.avatar.open();});
    await page.locator("#avatar-wardrobe").waitFor({state:"visible"});

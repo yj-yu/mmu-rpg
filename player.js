@@ -393,7 +393,7 @@
     /* 이동 + 충돌(건물 바닥 다각형 안으로 못 들어감, 축별로 미끄러지기) */
     let walkT = 0, gaitAmount = 0, saveT = 0, doorView = 0, doorDistance = 5, camSmooth = null;
     // 나무 잎과 랜드마크(정문, 탑)가 카메라를 가리면 앞으로 당긴다. 나무는 6m 칸 격자로, 랜드마크는 광선으로 4프레임마다 본다
-    let occT = 0, occD = Infinity, treeGrid = null;
+    let occT = 0, occD = Infinity, treeGrid = null, xmasTree = null;
     const occRay = new T.Raycaster(), occO = new T.Vector3(), occV = new T.Vector3();
     function occlusion(fx, fy, fz, yaw, pitch, dist) {
       const ch = Math.cos(pitch), dx = Math.sin(yaw) * ch, dz = Math.cos(yaw) * ch, dy = Math.sin(pitch);
@@ -410,8 +410,16 @@
       }
       const L = K.campusLandmarks;
       const near = (L?.list || []).filter(m => Math.hypot(m.x - fx, m.z - fz) < dist + m.r + 10);
-      if (L?.mesh && near.length) {  // 가까운 랜드마크가 있을 때만. 가운데와 양옆(카메라 화면 폭) 세 줄
-        const objs = [L.mesh]; for (const m of near) if (m.model) objs.push(m.model);
+      const objs = [];
+      if (L?.mesh && near.length) { objs.push(L.mesh); for (const m of near) if (m.model) objs.push(m.model); }
+      // The seasonal tree is not part of the ordinary tree grid or landmark mesh.
+      // Reuse the existing camera rays; only look up its mesh when the tree is nearby.
+      const xmas = K.xmas;
+      if (xmas?.on && xmas.at && Math.hypot(xmas.at[0] - fx, xmas.at[1] - fz) < dist + 4) {
+        xmasTree ||= K.scene.getObjectByName("xmas-tree")?.children.find(o => o.isMesh);
+        if (xmasTree) objs.push(xmasTree);
+      }
+      if (objs.length) {  // 가운데와 양옆(카메라 화면 폭) 세 줄
         const sx = Math.cos(yaw) * 1.4, sz = -Math.sin(yaw) * 1.4;
         for (const k of [0, 1, -1]) {
           occRay.set(occO.set(fx + sx * k * .3, fy, fz + sz * k * .3), occV.set(dx + sx * k / dist, dy, dz + sz * k / dist).normalize()); occRay.far = dist;
